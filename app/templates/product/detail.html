@@ -1,0 +1,134 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Chi tiết sản phẩm - Eyewear Shop{% endblock %}
+{% block meta_description %}Xem chi tiết thông số, giá cả, đánh giá và hình ảnh sản phẩm kính mắt tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/product.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<nav class="breadcrumb" id="product-breadcrumb" aria-label="Breadcrumb">
+    <!-- Breadcrumb (Trang chủ / Danh mục / Tên sản phẩm) sẽ được JavaScript nạp động vào đây -->
+</nav>
+
+<section class="section product-detail-section">
+    <div class="container">
+
+        <div class="product-detail-loading spinner-overlay" id="product-detail-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải thông tin sản phẩm...</span>
+        </div>
+
+        <div class="product-detail-not-found hidden" id="product-detail-not-found">
+            <p>Không tìm thấy sản phẩm bạn đang tìm kiếm.</p>
+            <a href="{{ url_for('product.list_products') }}" class="btn btn-outline btn-sm">Quay lại danh sách sản phẩm</a>
+        </div>
+
+        <div class="product-detail-layout hidden" id="product-detail-layout">
+
+            <div class="product-gallery" id="product-gallery">
+                <div class="product-gallery-main">
+                    <img src="" alt="" id="product-gallery-main-image" class="product-gallery-main-image">
+                </div>
+                <div class="product-gallery-thumbs" id="product-gallery-thumbs">
+                    <!-- Ảnh thu nhỏ sẽ được JavaScript nạp động vào đây -->
+                </div>
+            </div>
+
+            <div class="product-info">
+                <p class="eyebrow" id="product-brand-name">Thương hiệu</p>
+                <h1 id="product-name">Tên sản phẩm</h1>
+
+                <div class="product-rating-summary flex gap-2" id="product-rating-summary">
+                    <!-- Điểm đánh giá trung bình + số lượng đánh giá sẽ được JavaScript nạp động vào đây -->
+                </div>
+
+                <div class="product-price-block">
+                    <span class="product-price-current text-mono" id="product-price-current">0₫</span>
+                    <span class="product-price-original text-mono hidden" id="product-price-original">0₫</span>
+                    <span class="badge badge-danger hidden" id="product-discount-badge">-0%</span>
+                </div>
+
+                <p class="product-stock-status" id="product-stock-status">
+                    <!-- Trạng thái tồn kho sẽ được JavaScript nạp động vào đây -->
+                </p>
+
+                <div class="product-attributes" id="product-attributes">
+                    <!-- SKU, hình dáng gọng, chất liệu, giới tính sẽ được JavaScript nạp động vào đây -->
+                </div>
+
+                <div class="product-quantity-selector">
+                    <label for="product-quantity-input" class="form-label">Số lượng</label>
+                    <div class="quantity-stepper">
+                        <button type="button" class="quantity-stepper-btn" id="quantity-decrease-btn" aria-label="Giảm số lượng">&minus;</button>
+                        <input type="number" id="product-quantity-input" class="quantity-stepper-input" value="1" min="1" max="20">
+                        <button type="button" class="quantity-stepper-btn" id="quantity-increase-btn" aria-label="Tăng số lượng">&plus;</button>
+                    </div>
+                </div>
+
+                <div class="product-action-buttons">
+                    <button type="button" class="btn btn-primary btn-block" id="add-to-cart-btn">Thêm vào giỏ hàng</button>
+                    <button type="button" class="btn btn-accent btn-block" id="buy-now-btn">Mua ngay</button>
+                </div>
+
+                <div class="product-trust-mini">
+                    <p>&#10003; Cam kết chính hãng 100%</p>
+                    <p>&#10003; Đổi trả miễn phí trong 7 ngày</p>
+                    <p>&#10003; Giao hàng toàn quốc</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-detail-tabs hidden" id="product-detail-tabs">
+            <div class="tabs-header" role="tablist">
+                <button type="button" class="tab-trigger active" id="tab-trigger-description" role="tab" aria-selected="true" aria-controls="tab-panel-description">Mô tả sản phẩm</button>
+                <button type="button" class="tab-trigger" id="tab-trigger-reviews" role="tab" aria-selected="false" aria-controls="tab-panel-reviews">Đánh giá</button>
+            </div>
+
+            <div class="tab-panel" id="tab-panel-description" role="tabpanel" aria-labelledby="tab-trigger-description">
+                <div id="product-description-content">
+                    <!-- Mô tả chi tiết sản phẩm sẽ được JavaScript nạp động vào đây -->
+                </div>
+            </div>
+
+            <div class="tab-panel hidden" id="tab-panel-reviews" role="tabpanel" aria-labelledby="tab-trigger-reviews">
+                <div class="review-summary-block" id="review-summary-block">
+                    <!-- Tổng quan điểm đánh giá + phân bố theo sao sẽ được JavaScript nạp động vào đây -->
+                </div>
+
+                <div class="review-form-block" id="review-form-block">
+                    <!-- Form viết đánh giá (chỉ hiện khi đủ điều kiện đã mua hàng) sẽ được JavaScript nạp động vào đây -->
+                </div>
+
+                <div class="review-list-block" id="review-list-block">
+                    <!-- Danh sách đánh giá từ GET /api/products/&lt;id&gt;/reviews sẽ được JavaScript nạp động vào đây -->
+                </div>
+
+                <nav class="pagination" id="review-pagination" aria-label="Phân trang đánh giá">
+                    <!-- Phân trang đánh giá sẽ được JavaScript nạp động vào đây -->
+                </nav>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section related-product-section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Có thể bạn sẽ thích</p>
+            <h2>Sản phẩm liên quan</h2>
+        </div>
+
+        <div class="product-grid" id="related-product-grid">
+            <!-- Sản phẩm liên quan từ GET /api/products/&lt;id&gt;/related sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/product_detail.js') }}" type="module"></script>
+{% endblock %}

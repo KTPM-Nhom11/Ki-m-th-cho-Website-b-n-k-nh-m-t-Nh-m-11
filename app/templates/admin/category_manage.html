@@ -1,0 +1,103 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý danh mục - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý danh mục{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <p class="text-muted">Quản lý danh mục sản phẩm dạng cây (cha - con).</p>
+    <button type="button" class="btn btn-primary" id="open-add-category-modal-btn">+ Thêm danh mục</button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-category-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách danh mục...</span>
+        </div>
+
+        <table class="admin-table" id="admin-category-table">
+            <thead>
+                <tr>
+                    <th>Tên danh mục</th>
+                    <th>Slug</th>
+                    <th>Danh mục cha</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-category-tbody">
+                <!-- Danh sách danh mục từ GET /api/admin/categories sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-category-empty">
+            <p class="text-muted">Chưa có danh mục nào được tạo.</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal hidden" id="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+    <div class="modal-overlay" id="category-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="category-modal-title">Thêm danh mục mới</h3>
+            <button type="button" class="modal-close-btn" id="category-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="category-form" class="modal-body">
+            <input type="hidden" id="category-id-input" value="">
+
+            <div class="form-group">
+                <label for="category-form-name" class="form-label">Tên danh mục</label>
+                <input type="text" id="category-form-name" name="name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category-form-parent" class="form-label">Danh mục cha <span class="text-muted">(tùy chọn)</span></label>
+                <select id="category-form-parent" name="parent_id" class="form-control">
+                    <option value="">Không có (danh mục gốc)</option>
+                    <!-- Danh sách danh mục cha khả dụng sẽ được JavaScript nạp động vào đây -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category-form-description" class="form-label">Mô tả <span class="text-muted">(tùy chọn)</span></label>
+                <textarea id="category-form-description" name="description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="category-form-is-active" name="is_active" checked>
+                <span>Hiển thị danh mục</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="category-form-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="category-form-submit-btn">Lưu danh mục</button>
+        </form>
+    </div>
+</div>
+
+<template id="admin-category-row-template">
+    <tr data-category-id="">
+        <td class="admin-category-name"></td>
+        <td class="text-mono admin-category-slug"></td>
+        <td class="admin-category-parent text-muted"></td>
+        <td><span class="badge admin-category-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-outline btn-sm admin-category-edit-btn">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm admin-category-delete-btn">Xóa</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_category.js') }}" type="module"></script>
+{% endblock %}

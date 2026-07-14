@@ -1,0 +1,98 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lịch sử đơn hàng - Eyewear Shop{% endblock %}
+{% block meta_description %}Xem lại lịch sử đơn hàng và theo dõi trạng thái đơn hàng của bạn tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/order.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">Tài khoản</p>
+        <h1>Lịch sử đơn hàng</h1>
+    </div>
+</section>
+
+<section class="section order-history-section">
+    <div class="container">
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+                <nav class="account-nav" aria-label="Điều hướng tài khoản">
+                    <a href="{{ url_for('user.profile_page') }}" class="account-nav-link">Hồ sơ cá nhân</a>
+                    <a href="{{ url_for('user.addresses_page') }}" class="account-nav-link">Địa chỉ giao hàng</a>
+                    <a href="{{ url_for('order.order_history_page') }}" class="account-nav-link active">Lịch sử đơn hàng</a>
+                    <a href="{{ url_for('user.change_password_page') }}" class="account-nav-link">Đổi mật khẩu</a>
+                </nav>
+            </aside>
+
+            <div class="account-main">
+
+                <div class="order-history-toolbar flex-between">
+                    <div class="order-status-tabs" id="order-status-tabs" role="tablist">
+                        <button type="button" class="order-status-tab active" data-status="" role="tab" aria-selected="true">Tất cả</button>
+                        <button type="button" class="order-status-tab" data-status="pending" role="tab" aria-selected="false">Chờ xác nhận</button>
+                        <button type="button" class="order-status-tab" data-status="confirmed" role="tab" aria-selected="false">Đã xác nhận</button>
+                        <button type="button" class="order-status-tab" data-status="shipping" role="tab" aria-selected="false">Đang giao</button>
+                        <button type="button" class="order-status-tab" data-status="completed" role="tab" aria-selected="false">Hoàn thành</button>
+                        <button type="button" class="order-status-tab" data-status="cancelled" role="tab" aria-selected="false">Đã hủy</button>
+                    </div>
+                </div>
+
+                <div class="order-history-loading spinner-overlay" id="order-history-loading">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span class="sr-only">Đang tải danh sách đơn hàng...</span>
+                </div>
+
+                <div class="order-history-empty hidden" id="order-history-empty">
+                    <p class="text-muted">Bạn chưa có đơn hàng nào ở trạng thái này.</p>
+                    <a href="{{ url_for('product.list_products') }}" class="btn btn-outline btn-sm">Mua sắm ngay</a>
+                </div>
+
+                <ul class="order-history-list" id="order-history-list">
+                    <!-- Danh sách đơn hàng từ GET /api/orders sẽ được JavaScript nạp động vào đây -->
+                </ul>
+
+                <nav class="pagination" id="order-history-pagination" aria-label="Phân trang đơn hàng">
+                    <!-- Phân trang sẽ được JavaScript nạp động vào đây -->
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<template id="order-history-item-template">
+    <li class="order-history-item card">
+        <div class="card-body">
+            <div class="order-history-item-header flex-between">
+                <div>
+                    <span class="text-mono order-history-item-code"></span>
+                    <span class="text-muted order-history-item-date"></span>
+                </div>
+                <span class="badge order-history-item-status"></span>
+            </div>
+
+            <div class="order-history-item-products" >
+                <!-- Ảnh thu nhỏ sản phẩm trong đơn sẽ được JavaScript nạp động vào đây -->
+            </div>
+
+            <div class="order-history-item-footer flex-between">
+                <span class="text-muted order-history-item-total-label">Tổng tiền: <span class="text-mono order-history-item-total"></span></span>
+                <div class="order-history-item-actions">
+                    <a href="" class="btn btn-outline btn-sm order-history-item-detail-link">Xem chi tiết</a>
+                    <button type="button" class="btn btn-danger btn-sm order-history-item-cancel-btn hidden">Hủy đơn hàng</button>
+                </div>
+            </div>
+        </div>
+    </li>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/order.js') }}" type="module"></script>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý banner - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý banner{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <select id="admin-banner-position-filter" class="form-control">
+            <option value="">Tất cả vị trí</option>
+            <option value="home_slider">Slider trang chủ</option>
+            <option value="home_middle">Giữa trang chủ</option>
+            <option value="sidebar">Thanh bên</option>
+        </select>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="open-add-banner-modal-btn">+ Thêm banner</button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-banner-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách banner...</span>
+        </div>
+
+        <table class="admin-table" id="admin-banner-table">
+            <thead>
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Tiêu đề</th>
+                    <th>Vị trí</th>
+                    <th>Thứ tự</th>
+                    <th>Thời gian hiển thị</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-banner-tbody">
+                <!-- Danh sách banner từ GET /api/admin/banners sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-banner-empty">
+            <p class="text-muted">Chưa có banner nào được tạo.</p>
+        </div>
+
+        <nav class="pagination" id="admin-banner-pagination" aria-label="Phân trang banner"></nav>
+    </div>
+</div>
+
+<div class="modal hidden" id="banner-modal" role="dialog" aria-modal="true" aria-labelledby="banner-modal-title">
+    <div class="modal-overlay" id="banner-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="banner-modal-title">Thêm banner mới</h3>
+            <button type="button" class="modal-close-btn" id="banner-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="banner-form" class="modal-body">
+            <input type="hidden" id="banner-id-input" value="">
+
+            <div class="form-group">
+                <label for="banner-form-title" class="form-label">Tiêu đề banner</label>
+                <input type="text" id="banner-form-title" name="title" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="banner-form-image-url" class="form-label">Đường dẫn ảnh</label>
+                <input type="text" id="banner-form-image-url" name="image_url" class="form-control" required placeholder="/static/uploads/banners/...">
+            </div>
+
+            <div class="form-group">
+                <label for="banner-form-link-url" class="form-label">Đường dẫn liên kết <span class="text-muted">(tùy chọn)</span></label>
+                <input type="text" id="banner-form-link-url" name="link_url" class="form-control" placeholder="/products?category_id=...">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="banner-form-position" class="form-label">Vị trí hiển thị</label>
+                    <select id="banner-form-position" name="position" class="form-control">
+                        <option value="home_slider">Slider trang chủ</option>
+                        <option value="home_middle">Giữa trang chủ</option>
+                        <option value="sidebar">Thanh bên</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="banner-form-sort-order" class="form-label">Thứ tự hiển thị</label>
+                    <input type="number" id="banner-form-sort-order" name="sort_order" class="form-control" value="0" min="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="banner-form-start-date" class="form-label">Bắt đầu hiển thị <span class="text-muted">(tùy chọn)</span></label>
+                    <input type="datetime-local" id="banner-form-start-date" name="start_date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="banner-form-end-date" class="form-label">Kết thúc hiển thị <span class="text-muted">(tùy chọn)</span></label>
+                    <input type="datetime-local" id="banner-form-end-date" name="end_date" class="form-control">
+                </div>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="banner-form-is-active" name="is_active" checked>
+                <span>Kích hoạt banner</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="banner-form-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="banner-form-submit-btn">Lưu banner</button>
+        </form>
+    </div>
+</div>
+
+<template id="admin-banner-row-template">
+    <tr data-banner-id="">
+        <td><img src="" alt="" class="admin-table-thumb admin-banner-thumb"></td>
+        <td class="admin-banner-title"></td>
+        <td class="admin-banner-position"></td>
+        <td class="admin-banner-sort-order"></td>
+        <td class="admin-banner-period text-muted"></td>
+        <td><span class="badge admin-banner-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-outline btn-sm admin-banner-edit-btn">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm admin-banner-delete-btn">Xóa</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_banner.js') }}" type="module"></script>
+{% endblock %}

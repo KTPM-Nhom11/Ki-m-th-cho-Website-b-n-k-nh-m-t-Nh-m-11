@@ -1,0 +1,154 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Danh sách sản phẩm - Eyewear Shop{% endblock %}
+{% block meta_description %}Khám phá đầy đủ bộ sưu tập gọng kính, kính râm, kính áp tròng. Lọc theo danh mục, thương hiệu, giá cả và nhiều tiêu chí khác.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/product.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">Cửa hàng</p>
+        <h1 id="product-list-heading">Tất cả sản phẩm</h1>
+        <p class="text-muted" id="product-result-count">Đang tải kết quả...</p>
+    </div>
+</section>
+
+<section class="section product-list-section">
+    <div class="container">
+        <div class="product-list-layout">
+
+            <aside class="product-filter-sidebar" id="product-filter-sidebar">
+                <div class="product-filter-header flex-between">
+                    <h3>Bộ lọc</h3>
+                    <button type="button" class="btn btn-ghost btn-sm" id="filter-reset-btn">Xóa lọc</button>
+                </div>
+
+                <form id="product-filter-form">
+                    <div class="filter-group">
+                        <label for="filter-keyword" class="form-label">Tìm kiếm</label>
+                        <input type="search" id="filter-keyword" name="keyword" class="form-control" placeholder="Tên sản phẩm...">
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-group-title">Danh mục</h4>
+                        <div class="filter-checkbox-list" id="filter-category-list">
+                            <!-- Danh sách danh mục từ GET /api/categories sẽ được JavaScript nạp động vào đây -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-group-title">Thương hiệu</h4>
+                        <div class="filter-checkbox-list" id="filter-brand-list">
+                            <!-- Danh sách thương hiệu từ GET /api/brands sẽ được JavaScript nạp động vào đây -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-group-title">Khoảng giá</h4>
+                        <div class="filter-price-inputs">
+                            <input type="number" id="filter-min-price" name="min_price" class="form-control" placeholder="Từ" min="0" step="100000">
+                            <span>&mdash;</span>
+                            <input type="number" id="filter-max-price" name="max_price" class="form-control" placeholder="Đến" min="0" step="100000">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-group-title">Giới tính</h4>
+                        <div class="filter-radio-list">
+                            <label class="filter-radio-option">
+                                <input type="radio" name="gender" value="">
+                                <span>Tất cả</span>
+                            </label>
+                            <label class="filter-radio-option">
+                                <input type="radio" name="gender" value="male">
+                                <span>Nam</span>
+                            </label>
+                            <label class="filter-radio-option">
+                                <input type="radio" name="gender" value="female">
+                                <span>Nữ</span>
+                            </label>
+                            <label class="filter-radio-option">
+                                <input type="radio" name="gender" value="unisex">
+                                <span>Unisex</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-group-title">Hình dáng gọng</h4>
+                        <div class="filter-checkbox-list" id="filter-frame-shape-list">
+                            <label class="filter-checkbox-option">
+                                <input type="checkbox" name="frame_shape" value="vuông">
+                                <span>Vuông</span>
+                            </label>
+                            <label class="filter-checkbox-option">
+                                <input type="checkbox" name="frame_shape" value="tròn">
+                                <span>Tròn</span>
+                            </label>
+                            <label class="filter-checkbox-option">
+                                <input type="checkbox" name="frame_shape" value="oval">
+                                <span>Oval</span>
+                            </label>
+                            <label class="filter-checkbox-option">
+                                <input type="checkbox" name="frame_shape" value="phi công">
+                                <span>Phi công</span>
+                            </label>
+                            <label class="filter-checkbox-option">
+                                <input type="checkbox" name="frame_shape" value="cat-eye">
+                                <span>Cat-eye</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Áp dụng bộ lọc</button>
+                </form>
+            </aside>
+
+            <div class="product-list-main">
+                <div class="product-list-toolbar flex-between">
+                    <button type="button" class="btn btn-outline btn-sm product-filter-mobile-toggle" id="product-filter-mobile-toggle">
+                        Bộ lọc
+                    </button>
+
+                    <div class="product-sort-control">
+                        <label for="product-sort-select" class="sr-only">Sắp xếp theo</label>
+                        <select id="product-sort-select" class="form-control">
+                            <option value="created_at-desc">Mới nhất</option>
+                            <option value="price-asc">Giá: Thấp đến cao</option>
+                            <option value="price-desc">Giá: Cao đến thấp</option>
+                            <option value="view_count-desc">Xem nhiều nhất</option>
+                            <option value="name-asc">Tên A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="product-list-grid">
+                    <!-- Danh sách sản phẩm từ GET /api/products sẽ được JavaScript nạp động vào đây -->
+                    <div class="product-card-skeleton skeleton" aria-hidden="true"></div>
+                    <div class="product-card-skeleton skeleton" aria-hidden="true"></div>
+                    <div class="product-card-skeleton skeleton" aria-hidden="true"></div>
+                    <div class="product-card-skeleton skeleton" aria-hidden="true"></div>
+                </div>
+
+                <div class="empty-state hidden" id="product-list-empty-state">
+                    <p>Không tìm thấy sản phẩm nào phù hợp với bộ lọc hiện tại.</p>
+                    <button type="button" class="btn btn-outline btn-sm" id="empty-state-reset-btn">Xóa bộ lọc</button>
+                </div>
+
+                <nav class="pagination" id="product-pagination" aria-label="Phân trang sản phẩm">
+                    <!-- Phân trang sẽ được JavaScript nạp động vào đây -->
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/product.js') }}" type="module"></script>
+{% endblock %}

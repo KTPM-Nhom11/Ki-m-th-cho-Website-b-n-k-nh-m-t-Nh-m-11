@@ -1,0 +1,141 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Địa chỉ giao hàng - Eyewear Shop{% endblock %}
+{% block meta_description %}Quản lý danh sách địa chỉ giao hàng tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/account.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">Tài khoản</p>
+        <h1>Địa chỉ giao hàng</h1>
+    </div>
+</section>
+
+<section class="section account-section">
+    <div class="container">
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+                <div class="account-sidebar-user" id="account-sidebar-user">
+                    <span class="account-avatar-lg" id="account-avatar-lg">?</span>
+                    <div>
+                        <p class="account-sidebar-name" id="account-sidebar-name">Đang tải...</p>
+                        <p class="account-sidebar-email text-muted" id="account-sidebar-email"></p>
+                    </div>
+                </div>
+
+                <nav class="account-nav" aria-label="Điều hướng tài khoản">
+                    <a href="{{ url_for('user.profile_page') }}" class="account-nav-link">Hồ sơ cá nhân</a>
+                    <a href="{{ url_for('user.addresses_page') }}" class="account-nav-link active">Địa chỉ giao hàng</a>
+                    <a href="{{ url_for('order.order_history_page') }}" class="account-nav-link">Lịch sử đơn hàng</a>
+                    <a href="{{ url_for('user.change_password_page') }}" class="account-nav-link">Đổi mật khẩu</a>
+                </nav>
+            </aside>
+
+            <div class="account-main">
+
+                <div class="flex-between mb-4">
+                    <h3>Danh sách địa chỉ (<span id="address-count">0</span>/10)</h3>
+                    <button type="button" class="btn btn-primary btn-sm" id="open-add-address-modal-btn">+ Thêm địa chỉ mới</button>
+                </div>
+
+                <div class="address-loading spinner-overlay" id="address-loading">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span class="sr-only">Đang tải danh sách địa chỉ...</span>
+                </div>
+
+                <div class="address-empty-state hidden" id="address-empty-state">
+                    <p class="text-muted">Bạn chưa có địa chỉ giao hàng nào.</p>
+                </div>
+
+                <div class="address-card-grid" id="address-card-grid">
+                    <!-- Danh sách địa chỉ từ GET /api/users/me/addresses sẽ được JavaScript nạp động vào đây -->
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="modal hidden" id="address-modal" role="dialog" aria-modal="true" aria-labelledby="address-modal-title">
+    <div class="modal-overlay" id="address-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="address-modal-title">Thêm địa chỉ giao hàng</h3>
+            <button type="button" class="modal-close-btn" id="address-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="address-form" class="modal-body">
+            <input type="hidden" id="address-id-input" value="">
+
+            <div class="form-group">
+                <label for="address-form-recipient-name" class="form-label">Tên người nhận</label>
+                <input type="text" id="address-form-recipient-name" name="recipient_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address-form-recipient-phone" class="form-label">Số điện thoại</label>
+                <input type="tel" id="address-form-recipient-phone" name="recipient_phone" class="form-control" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="address-form-province" class="form-label">Tỉnh/Thành phố</label>
+                    <input type="text" id="address-form-province" name="province" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="address-form-district" class="form-label">Quận/Huyện</label>
+                    <input type="text" id="address-form-district" name="district" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="address-form-ward" class="form-label">Phường/Xã</label>
+                    <input type="text" id="address-form-ward" name="ward" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="address-form-detail" class="form-label">Địa chỉ chi tiết</label>
+                    <input type="text" id="address-form-detail" name="detail_address" class="form-control" required>
+                </div>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="address-form-is-default" name="is_default">
+                <span>Đặt làm địa chỉ mặc định</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="address-form-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="address-form-submit-btn">Lưu địa chỉ</button>
+        </form>
+    </div>
+</div>
+
+<template id="address-card-template">
+    <div class="card address-card" data-address-id="">
+        <div class="card-body">
+            <span class="badge badge-neutral address-card-default-badge hidden">Mặc định</span>
+            <p class="address-card-recipient"></p>
+            <p class="text-muted address-card-phone"></p>
+            <p class="text-muted address-card-full"></p>
+
+            <div class="address-card-actions">
+                <button type="button" class="btn btn-outline btn-sm address-card-edit-btn">Sửa</button>
+                <button type="button" class="btn btn-ghost btn-sm address-card-set-default-btn">Đặt mặc định</button>
+                <button type="button" class="btn btn-danger btn-sm address-card-delete-btn">Xóa</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/user.js') }}" type="module"></script>
+{% endblock %}

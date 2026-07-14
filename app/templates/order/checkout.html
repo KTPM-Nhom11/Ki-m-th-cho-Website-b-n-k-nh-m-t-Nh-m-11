@@ -1,0 +1,207 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Đặt hàng - Eyewear Shop{% endblock %}
+{% block meta_description %}Hoàn tất đơn hàng của bạn tại Eyewear Shop - chọn địa chỉ giao hàng và phương thức thanh toán.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/order.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">Đơn hàng</p>
+        <h1>Xác nhận đặt hàng</h1>
+    </div>
+</section>
+
+<section class="section checkout-section">
+    <div class="container">
+
+        <div class="checkout-loading spinner-overlay" id="checkout-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải thông tin đặt hàng...</span>
+        </div>
+
+        <div class="checkout-layout hidden" id="checkout-layout">
+
+            <div class="checkout-main">
+
+                <div class="card checkout-card">
+                    <div class="card-body">
+                        <div class="flex-between">
+                            <h3>Địa chỉ giao hàng</h3>
+                            <button type="button" class="btn btn-outline btn-sm" id="add-new-address-btn">+ Thêm địa chỉ mới</button>
+                        </div>
+
+                        <div class="checkout-address-list" id="checkout-address-list">
+                            <!-- Danh sách địa chỉ từ GET /api/users/me/addresses sẽ được JavaScript nạp động vào đây -->
+                        </div>
+
+                        <div class="checkout-address-empty hidden" id="checkout-address-empty">
+                            <p class="text-muted">Bạn chưa có địa chỉ giao hàng nào. Vui lòng thêm địa chỉ để tiếp tục.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card checkout-card">
+                    <div class="card-body">
+                        <h3>Phương thức thanh toán</h3>
+
+                        <div class="payment-method-list">
+                            <label class="payment-method-option">
+                                <input type="radio" name="payment_method" value="cod" checked>
+                                <span class="payment-method-option-content">
+                                    <span class="payment-method-option-title">Thanh toán khi nhận hàng (COD)</span>
+                                    <span class="payment-method-option-desc text-muted">Thanh toán bằng tiền mặt khi nhận được sản phẩm.</span>
+                                </span>
+                            </label>
+
+                            <label class="payment-method-option">
+                                <input type="radio" name="payment_method" value="bank_transfer">
+                                <span class="payment-method-option-content">
+                                    <span class="payment-method-option-title">Chuyển khoản ngân hàng</span>
+                                    <span class="payment-method-option-desc text-muted">Thông tin chuyển khoản sẽ được gửi qua email sau khi đặt hàng.</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card checkout-card">
+                    <div class="card-body">
+                        <h3>Ghi chú đơn hàng</h3>
+                        <label for="checkout-note" class="sr-only">Ghi chú</label>
+                        <textarea id="checkout-note" class="form-control" placeholder="Ghi chú thêm cho đơn hàng (tùy chọn)..."></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <aside class="checkout-summary-panel">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Đơn hàng của bạn</h3>
+
+                        <ul class="checkout-summary-item-list" id="checkout-summary-item-list">
+                            <!-- Danh sách sản phẩm tóm tắt từ giỏ hàng sẽ được JavaScript nạp động vào đây -->
+                        </ul>
+
+                        <div class="lens-divider" aria-hidden="true">
+                            <span class="lens-divider-mark"></span>
+                        </div>
+
+                        <div class="checkout-summary-row flex-between">
+                            <span class="text-muted">Tạm tính</span>
+                            <span class="text-mono" id="checkout-subtotal">0₫</span>
+                        </div>
+
+                        <div class="checkout-summary-row flex-between">
+                            <span class="text-muted">Phí vận chuyển</span>
+                            <span class="text-mono" id="checkout-shipping-fee">0₫</span>
+                        </div>
+
+                        <div class="checkout-summary-row flex-between">
+                            <span class="text-muted">Giảm giá</span>
+                            <span class="text-mono text-success" id="checkout-discount">-0₫</span>
+                        </div>
+
+                        <div class="checkout-summary-row flex-between checkout-summary-total">
+                            <span>Tổng cộng</span>
+                            <span class="text-mono" id="checkout-total">0₫</span>
+                        </div>
+
+                        <div class="alert alert-danger hidden mt-4" id="checkout-error-alert" role="alert"></div>
+
+                        <button type="button" class="btn btn-accent btn-block mt-4" id="place-order-btn">Đặt hàng</button>
+                        <a href="{{ url_for('cart.cart_page') }}" class="btn btn-outline btn-block mt-2">Quay lại giỏ hàng</a>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+<div class="modal hidden" id="add-address-modal" role="dialog" aria-modal="true" aria-labelledby="add-address-modal-title">
+    <div class="modal-overlay" id="add-address-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="add-address-modal-title">Thêm địa chỉ giao hàng</h3>
+            <button type="button" class="modal-close-btn" id="add-address-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="add-address-form" class="modal-body">
+            <div class="form-group">
+                <label for="address-recipient-name" class="form-label">Tên người nhận</label>
+                <input type="text" id="address-recipient-name" name="recipient_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address-recipient-phone" class="form-label">Số điện thoại</label>
+                <input type="tel" id="address-recipient-phone" name="recipient_phone" class="form-control" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="address-province" class="form-label">Tỉnh/Thành phố</label>
+                    <input type="text" id="address-province" name="province" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="address-district" class="form-label">Quận/Huyện</label>
+                    <input type="text" id="address-district" name="district" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="address-ward" class="form-label">Phường/Xã</label>
+                    <input type="text" id="address-ward" name="ward" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="address-detail" class="form-label">Địa chỉ chi tiết</label>
+                    <input type="text" id="address-detail" name="detail_address" class="form-control" required>
+                </div>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="address-is-default" name="is_default">
+                <span>Đặt làm địa chỉ mặc định</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="add-address-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4">Lưu địa chỉ</button>
+        </form>
+    </div>
+</div>
+
+<template id="checkout-address-item-template">
+    <label class="checkout-address-option">
+        <input type="radio" name="shipping_address_id" value="">
+        <span class="checkout-address-option-content">
+            <span class="checkout-address-recipient"></span>
+            <span class="checkout-address-phone text-muted"></span>
+            <span class="checkout-address-full text-muted"></span>
+            <span class="badge badge-neutral checkout-address-default-badge hidden">Mặc định</span>
+        </span>
+    </label>
+</template>
+
+<template id="checkout-summary-item-template">
+    <li class="checkout-summary-item">
+        <img src="" alt="" class="checkout-summary-item-image">
+        <div class="checkout-summary-item-info">
+            <span class="checkout-summary-item-name"></span>
+            <span class="text-muted checkout-summary-item-qty"></span>
+        </div>
+        <span class="text-mono checkout-summary-item-price"></span>
+    </li>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}" type="module"></script>
+{% endblock %}

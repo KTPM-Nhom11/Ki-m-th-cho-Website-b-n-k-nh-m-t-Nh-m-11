@@ -1,0 +1,192 @@
+/* ============================================================
+   AUTH.CSS — Style cho login.html, register.html,
+   forgot_password.html (thư mục templates/auth/)
+   Phụ thuộc base.css cho design tokens và component nền tảng.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. AUTH SECTION & PANEL
+   ------------------------------------------------------------ */
+.auth-section {
+    padding-block: var(--space-8);
+}
+
+.auth-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 960px;
+    margin-inline: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+/* ------------------------------------------------------------
+   2. VISUAL PANEL (bên trái)
+   ------------------------------------------------------------ */
+.auth-panel-visual {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    padding: var(--space-8) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-panel-visual::before {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    top: -80px;
+    right: -100px;
+}
+
+.auth-panel-visual::after {
+    content: '';
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    bottom: -60px;
+    left: -60px;
+}
+
+.auth-panel-visual-mark {
+    margin-bottom: var(--space-6);
+}
+
+.auth-panel-visual-mark .lens-divider-mark::before,
+.auth-panel-visual-mark .lens-divider-mark::after {
+    border-color: var(--color-surface);
+    width: 32px;
+    height: 32px;
+}
+
+.auth-panel-visual-mark .lens-divider-mark {
+    width: 56px;
+    height: 32px;
+}
+
+.auth-panel-visual h2 {
+    color: var(--color-surface);
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-3);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-panel-visual p {
+    color: rgba(255, 255, 255, 0.75);
+    position: relative;
+    z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   3. FORM PANEL (bên phải)
+   ------------------------------------------------------------ */
+.auth-panel-form {
+    padding: var(--space-7) var(--space-6);
+}
+
+.auth-panel-form h1 {
+    margin-block: var(--space-2) var(--space-5);
+}
+
+.auth-form-options {
+    margin-bottom: var(--space-5);
+    font-size: var(--fs-sm);
+}
+
+.auth-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.auth-link:hover {
+    color: var(--color-accent-dark);
+}
+
+.auth-switch-text {
+    margin-top: var(--space-6);
+    font-size: var(--fs-sm);
+    color: var(--color-slate);
+}
+
+/* ------------------------------------------------------------
+   4. PASSWORD INPUT WITH TOGGLE
+   ------------------------------------------------------------ */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper .form-control {
+    padding-right: var(--space-7);
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-slate);
+}
+
+.password-toggle-btn:hover {
+    color: var(--color-ink);
+}
+
+/* ------------------------------------------------------------
+   5. SUBMIT BUTTON LOADING STATE
+   ------------------------------------------------------------ */
+.btn.is-loading .btn-label {
+    visibility: hidden;
+}
+
+.btn.is-loading {
+    position: relative;
+}
+
+.btn.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: var(--color-surface);
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+}
+
+/* ------------------------------------------------------------
+   6. RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+    .auth-panel {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .auth-panel-visual {
+        display: none;
+    }
+
+    .auth-panel-form {
+        padding: var(--space-6) var(--space-5);
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-section {
+        padding-block: var(--space-5);
+    }
+}

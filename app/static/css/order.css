@@ -1,0 +1,475 @@
+/* ============================================================
+   ORDER.CSS — Style dùng chung cho checkout.html, history.html,
+   detail.html (thư mục templates/order/)
+   Phụ thuộc base.css cho design tokens và component nền tảng.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. ACCOUNT LAYOUT (dùng chung history.html + detail.html)
+   ------------------------------------------------------------ */
+.account-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.account-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+}
+
+.account-nav {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.account-nav-link {
+    padding: var(--space-4);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    border-left: 3px solid transparent;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.account-nav-link:hover {
+    background-color: var(--color-surface-alt);
+}
+
+.account-nav-link.active {
+    color: var(--color-primary);
+    border-left-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+}
+
+@media (max-width: 900px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .account-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .account-nav-link {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+
+    .account-nav-link.active {
+        border-bottom-color: var(--color-accent);
+    }
+}
+
+/* ------------------------------------------------------------
+   2. CHECKOUT LAYOUT
+   ------------------------------------------------------------ */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.checkout-card {
+    margin-bottom: var(--space-5);
+}
+
+.checkout-summary-panel {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+}
+
+@media (max-width: 900px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------------------------------------
+   3. ADDRESS SELECTION (checkout)
+   ------------------------------------------------------------ */
+.checkout-address-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.checkout-address-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.checkout-address-option:hover {
+    border-color: var(--color-border-strong);
+}
+
+.checkout-address-option:has(input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+}
+
+.checkout-address-option input {
+    margin-top: 4px;
+    accent-color: var(--color-accent);
+}
+
+.checkout-address-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--fs-sm);
+}
+
+.checkout-address-recipient {
+    font-weight: 600;
+}
+
+.checkout-address-default-badge {
+    margin-top: var(--space-1);
+    align-self: flex-start;
+}
+
+/* ------------------------------------------------------------
+   4. PAYMENT METHOD
+   ------------------------------------------------------------ */
+.payment-method-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.payment-method-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.payment-method-option:has(input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+}
+
+.payment-method-option input {
+    margin-top: 4px;
+    accent-color: var(--color-accent);
+}
+
+.payment-method-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.payment-method-option-title {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+}
+
+.payment-method-option-desc {
+    font-size: var(--fs-xs);
+}
+
+/* ------------------------------------------------------------
+   5. CHECKOUT SUMMARY
+   ------------------------------------------------------------ */
+.checkout-summary-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.checkout-summary-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.checkout-summary-item-image {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    flex-shrink: 0;
+}
+
+.checkout-summary-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.checkout-summary-item-name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.checkout-summary-item-qty {
+    font-size: var(--fs-xs);
+}
+
+.checkout-summary-item-price {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.checkout-summary-row {
+    padding-block: var(--space-2);
+    font-size: var(--fs-sm);
+}
+
+.checkout-summary-total {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   6. ORDER STATUS TABS (history.html)
+   ------------------------------------------------------------ */
+.order-history-toolbar {
+    margin-bottom: var(--space-5);
+}
+
+.order-status-tabs {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+}
+
+.order-status-tab {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.order-status-tab:hover {
+    border-color: var(--color-primary);
+}
+
+.order-status-tab.active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+/* ------------------------------------------------------------
+   7. ORDER HISTORY LIST
+   ------------------------------------------------------------ */
+.order-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.order-history-item-header {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.order-history-item-code {
+    font-weight: 700;
+    margin-right: var(--space-3);
+}
+
+.order-history-item-products {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.order-history-item-product-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background-color: var(--color-surface-alt);
+}
+
+.order-history-item-footer {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+.order-history-item-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+/* Trạng thái đơn hàng - màu badge theo từng status */
+.badge-status-pending {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.badge-status-confirmed {
+    background-color: #E4ECF3;
+    color: var(--color-primary);
+}
+
+.badge-status-shipping {
+    background-color: #EFE6F5;
+    color: #6B3FA0;
+}
+
+.badge-status-completed {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.badge-status-cancelled {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+/* ------------------------------------------------------------
+   8. ORDER DETAIL LAYOUT
+   ------------------------------------------------------------ */
+.order-detail-section .order-detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.order-detail-main .card {
+    margin-bottom: var(--space-5);
+}
+
+@media (max-width: 900px) {
+    .order-detail-section .order-detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------------------------------------
+   9. ORDER STATUS TIMELINE
+   ------------------------------------------------------------ */
+.order-status-timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-6);
+    position: relative;
+}
+
+.order-status-timeline::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    height: 2px;
+    background-color: var(--color-border);
+    z-index: 0;
+}
+
+.order-status-timeline-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1;
+}
+
+.order-status-timeline-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--color-border-strong);
+    border: 2px solid var(--color-surface);
+}
+
+.order-status-timeline-step.completed .order-status-timeline-dot {
+    background-color: var(--color-accent);
+}
+
+.order-status-timeline-step.current .order-status-timeline-dot {
+    background-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(37, 56, 74, 0.15);
+}
+
+.order-status-timeline-label {
+    font-size: var(--fs-xs);
+    color: var(--color-slate);
+    text-align: center;
+}
+
+.order-status-timeline-step.completed .order-status-timeline-label,
+.order-status-timeline-step.current .order-status-timeline-label {
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   10. ORDER DETAIL PRODUCT LIST
+   ------------------------------------------------------------ */
+.order-detail-product-item {
+    display: grid;
+    grid-template-columns: 2fr auto auto auto auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+}
+
+.order-detail-product-item:last-child {
+    border-bottom: none;
+}
+
+/* ------------------------------------------------------------
+   11. ORDER DETAIL INFO LIST
+   ------------------------------------------------------------ */
+.order-detail-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+}
+
+.order-detail-info-list dt {
+    color: var(--color-slate);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.order-detail-info-list dd {
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+}

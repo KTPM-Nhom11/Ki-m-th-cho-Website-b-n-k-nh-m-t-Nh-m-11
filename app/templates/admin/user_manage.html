@@ -1,0 +1,102 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý người dùng - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý người dùng{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <input type="search" id="admin-user-search" class="form-control" placeholder="Tìm theo tên hoặc email...">
+
+        <select id="admin-user-status-filter" class="form-control">
+            <option value="">Tất cả trạng thái</option>
+            <option value="true">Đang hoạt động</option>
+            <option value="false">Đã khóa</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-user-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách người dùng...</span>
+        </div>
+
+        <table class="admin-table" id="admin-user-table">
+            <thead>
+                <tr>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                    <th>Ngày tham gia</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-user-tbody">
+                <!-- Danh sách khách hàng từ GET /api/admin/users sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-user-empty">
+            <p class="text-muted">Không tìm thấy người dùng nào phù hợp.</p>
+        </div>
+
+        <nav class="pagination" id="admin-user-pagination" aria-label="Phân trang người dùng"></nav>
+    </div>
+</div>
+
+<div class="modal hidden" id="user-role-modal" role="dialog" aria-modal="true" aria-labelledby="user-role-modal-title">
+    <div class="modal-overlay" id="user-role-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="user-role-modal-title">Đổi vai trò tài khoản</h3>
+            <button type="button" class="modal-close-btn" id="user-role-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="user-role-form" class="modal-body">
+            <input type="hidden" id="user-role-target-id" value="">
+
+            <p class="text-muted mb-4">Tài khoản: <strong id="user-role-target-name"></strong></p>
+
+            <div class="form-group">
+                <label for="user-role-select" class="form-label">Vai trò mới</label>
+                <select id="user-role-select" class="form-control">
+                    <option value="customer">Khách hàng</option>
+                    <option value="staff">Nhân viên</option>
+                    <option value="admin">Quản trị viên</option>
+                </select>
+            </div>
+
+            <div class="alert alert-danger hidden" id="user-role-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="user-role-submit-btn">Cập nhật vai trò</button>
+        </form>
+    </div>
+</div>
+
+<template id="admin-user-row-template">
+    <tr data-user-id="">
+        <td class="admin-user-full-name"></td>
+        <td class="admin-user-email"></td>
+        <td class="admin-user-phone"></td>
+        <td class="admin-user-created-at"></td>
+        <td><span class="badge admin-user-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-ghost btn-sm admin-user-role-btn">Đổi vai trò</button>
+            <button type="button" class="btn btn-outline btn-sm admin-user-toggle-lock-btn">Khóa/Mở khóa</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_user.js') }}" type="module"></script>
+{% endblock %}

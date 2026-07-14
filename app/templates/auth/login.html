@@ -1,0 +1,73 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Đăng nhập - Eyewear Shop{% endblock %}
+{% block meta_description %}Đăng nhập vào tài khoản Eyewear Shop để mua sắm và theo dõi đơn hàng.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="section auth-section">
+    <div class="container">
+        <div class="auth-panel">
+
+            <div class="auth-panel-visual" aria-hidden="true">
+                <div class="auth-panel-visual-mark">
+                    <span class="lens-divider-mark"></span>
+                </div>
+                <h2>Nhìn rõ mọi khoảnh khắc</h2>
+                <p>Đăng nhập để tiếp tục hành trình mua sắm kính mắt chính hãng cùng Eyewear Shop.</p>
+            </div>
+
+            <div class="auth-panel-form">
+                <p class="eyebrow">Chào mừng trở lại</p>
+                <h1>Đăng nhập</h1>
+
+                <div class="alert alert-danger hidden" id="login-error-alert" role="alert"></div>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="login-email" class="form-label">Email</label>
+                        <input type="email" id="login-email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+                        <span class="form-error hidden" id="login-email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Mật khẩu</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="login-password" name="password" class="form-control" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+                            <button type="button" class="password-toggle-btn" id="login-password-toggle" aria-label="Hiện/ẩn mật khẩu">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <span class="form-error hidden" id="login-password-error"></span>
+                    </div>
+
+                    <div class="auth-form-options flex-between">
+                        <label class="filter-checkbox-option">
+                            <input type="checkbox" id="login-remember" name="remember">
+                            <span>Ghi nhớ đăng nhập</span>
+                        </label>
+                        <a href="{{ url_for('auth.forgot_password_page') }}" class="auth-link">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+                        <span class="btn-label">Đăng nhập</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch-text text-center">
+                    Chưa có tài khoản? <a href="{{ url_for('auth.register_page') }}" class="auth-link">Đăng ký ngay</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" type="module"></script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Đăng ký tài khoản - Eyewear Shop{% endblock %}
+{% block meta_description %}Tạo tài khoản Eyewear Shop miễn phí để mua sắm kính mắt chính hãng và theo dõi đơn hàng dễ dàng.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="section auth-section">
+    <div class="container">
+        <div class="auth-panel">
+
+            <div class="auth-panel-visual" aria-hidden="true">
+                <div class="auth-panel-visual-mark">
+                    <span class="lens-divider-mark"></span>
+                </div>
+                <h2>Bắt đầu hành trình của bạn</h2>
+                <p>Tạo tài khoản để nhận ưu đãi thành viên và theo dõi đơn hàng nhanh chóng.</p>
+            </div>
+
+            <div class="auth-panel-form">
+                <p class="eyebrow">Thành viên mới</p>
+                <h1>Đăng ký tài khoản</h1>
+
+                <div class="alert alert-danger hidden" id="register-error-alert" role="alert"></div>
+                <div class="alert alert-success hidden" id="register-success-alert" role="status"></div>
+
+                <form id="register-form" novalidate>
+                    <div class="form-group">
+                        <label for="register-full-name" class="form-label">Họ và tên</label>
+                        <input type="text" id="register-full-name" name="full_name" class="form-control" placeholder="Nguyễn Văn A" required autocomplete="name">
+                        <span class="form-error hidden" id="register-full-name-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-email" class="form-label">Email</label>
+                        <input type="email" id="register-email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+                        <span class="form-error hidden" id="register-email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-phone" class="form-label">Số điện thoại <span class="text-muted">(tùy chọn)</span></label>
+                        <input type="tel" id="register-phone" name="phone" class="form-control" placeholder="09xxxxxxxx" autocomplete="tel">
+                        <span class="form-error hidden" id="register-phone-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password" class="form-label">Mật khẩu</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="register-password" name="password" class="form-control" placeholder="Tối thiểu 8 ký tự" required autocomplete="new-password">
+                            <button type="button" class="password-toggle-btn" id="register-password-toggle" aria-label="Hiện/ẩn mật khẩu">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <span class="form-hint">Mật khẩu cần tối thiểu 8 ký tự.</span>
+                        <span class="form-error hidden" id="register-password-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-confirm-password" class="form-label">Xác nhận mật khẩu</label>
+                        <input type="password" id="register-confirm-password" name="confirm_password" class="form-control" placeholder="Nhập lại mật khẩu" required autocomplete="new-password">
+                        <span class="form-error hidden" id="register-confirm-password-error"></span>
+                    </div>
+
+                    <label class="filter-checkbox-option">
+                        <input type="checkbox" id="register-agree-terms" required>
+                        <span>Tôi đồng ý với các điều khoản sử dụng của Eyewear Shop</span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-block mt-4" id="register-submit-btn">
+                        <span class="btn-label">Tạo tài khoản</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch-text text-center">
+                    Đã có tài khoản? <a href="{{ url_for('auth.login_page') }}" class="auth-link">Đăng nhập</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" type="module"></script>
+{% endblock %}

@@ -1,0 +1,112 @@
+/* ============================================================
+   ACCOUNT.CSS — Style cho profile.html, addresses.html,
+   change_password.html (thư mục templates/user/)
+   Phụ thuộc base.css và order.css (dùng chung .account-layout,
+   .account-sidebar, .account-nav đã định nghĩa tại order.css).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. ACCOUNT SIDEBAR USER CARD
+   ------------------------------------------------------------ */
+.account-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-4);
+}
+
+.account-avatar-lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.account-sidebar-name {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+}
+
+.account-sidebar-email {
+    font-size: var(--fs-xs);
+}
+
+/* ------------------------------------------------------------
+   2. PROFILE FORM
+   ------------------------------------------------------------ */
+.profile-avatar-editor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.profile-avatar-editor .account-avatar-lg {
+    width: 64px;
+    height: 64px;
+    font-size: var(--fs-lg);
+}
+
+.profile-avatar-editor > div {
+    flex: 1;
+}
+
+/* ------------------------------------------------------------
+   3. ADDRESS CARD GRID
+   ------------------------------------------------------------ */
+.address-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+.address-card {
+    position: relative;
+}
+
+.address-card .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.address-card-default-badge {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+}
+
+.address-card-recipient {
+    font-weight: 600;
+    padding-right: 80px;
+}
+
+.address-card-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.address-empty-state {
+    text-align: center;
+    padding: var(--space-7) var(--space-4);
+}
+
+@media (max-width: 600px) {
+    .address-card-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,119 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Hồ sơ cá nhân - Eyewear Shop{% endblock %}
+{% block meta_description %}Quản lý thông tin tài khoản cá nhân tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/account.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">Tài khoản</p>
+        <h1>Hồ sơ cá nhân</h1>
+    </div>
+</section>
+
+<section class="section account-section">
+    <div class="container">
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+                <div class="account-sidebar-user" id="account-sidebar-user">
+                    <span class="account-avatar-lg" id="account-avatar-lg">?</span>
+                    <div>
+                        <p class="account-sidebar-name" id="account-sidebar-name">Đang tải...</p>
+                        <p class="account-sidebar-email text-muted" id="account-sidebar-email"></p>
+                    </div>
+                </div>
+
+                <nav class="account-nav" aria-label="Điều hướng tài khoản">
+                    <a href="{{ url_for('user.profile_page') }}" class="account-nav-link active">Hồ sơ cá nhân</a>
+                    <a href="{{ url_for('user.addresses_page') }}" class="account-nav-link">Địa chỉ giao hàng</a>
+                    <a href="{{ url_for('order.order_history_page') }}" class="account-nav-link">Lịch sử đơn hàng</a>
+                    <a href="{{ url_for('user.change_password_page') }}" class="account-nav-link">Đổi mật khẩu</a>
+                </nav>
+            </aside>
+
+            <div class="account-main">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Thông tin cá nhân</h3>
+
+                        <div class="profile-loading spinner-overlay" id="profile-loading">
+                            <span class="spinner" aria-hidden="true"></span>
+                            <span class="sr-only">Đang tải hồ sơ...</span>
+                        </div>
+
+                        <div class="alert alert-success hidden" id="profile-success-alert" role="status"></div>
+                        <div class="alert alert-danger hidden" id="profile-error-alert" role="alert"></div>
+
+                        <form id="profile-form" class="hidden" novalidate>
+
+                            <div class="profile-avatar-editor">
+                                <span class="account-avatar-lg" id="profile-avatar-preview">?</span>
+                                <div>
+                                    <label for="profile-avatar-url" class="form-label">Đường dẫn ảnh đại diện</label>
+                                    <input type="text" id="profile-avatar-url" name="avatar_url" class="form-control" placeholder="/static/uploads/avatars/...">
+                                    <span class="form-hint">Dán đường dẫn ảnh đã tải lên. Chức năng tải ảnh trực tiếp áp dụng ở khu vực quản trị.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profile-full-name" class="form-label">Họ và tên</label>
+                                    <input type="text" id="profile-full-name" name="full_name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-email" class="form-label">Email</label>
+                                    <input type="email" id="profile-email" class="form-control" disabled>
+                                    <span class="form-hint">Email không thể thay đổi.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profile-phone" class="form-label">Số điện thoại</label>
+                                    <input type="tel" id="profile-phone" name="phone" class="form-control">
+                                    <span class="form-error hidden" id="profile-phone-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-date-of-birth" class="form-label">Ngày sinh</label>
+                                    <input type="date" id="profile-date-of-birth" name="date_of_birth" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Giới tính</label>
+                                <div class="filter-radio-list">
+                                    <label class="filter-radio-option">
+                                        <input type="radio" name="gender" value="male">
+                                        <span>Nam</span>
+                                    </label>
+                                    <label class="filter-radio-option">
+                                        <input type="radio" name="gender" value="female">
+                                        <span>Nữ</span>
+                                    </label>
+                                    <label class="filter-radio-option">
+                                        <input type="radio" name="gender" value="other">
+                                        <span>Khác</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary mt-4" id="profile-submit-btn">Lưu thay đổi</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/user.js') }}" type="module"></script>
+{% endblock %}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Quản trị - Eyewear Shop{% endblock %}</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="admin-body">
+
+    <a class="sr-only" href="#admin-main-content">Chuyển tới nội dung chính</a>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <a href="{{ url_for('admin_page.dashboard_page') }}" class="admin-sidebar-logo">
+                <span class="site-logo-mark" aria-hidden="true"></span>
+                <span class="site-logo-text">Kính mắt<span class="text-accent">Anna</span></span>
+            </a>
+
+            <nav class="admin-nav" aria-label="Điều hướng quản trị">
+                <p class="admin-nav-group-label">Tổng quan</p>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="{{ url_for('admin_page.dashboard_page') }}" class="admin-nav-link" data-nav-key="dashboard">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                            Dashboard
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="admin-nav-group-label">Bán hàng</p>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="{{ url_for('admin_page.product_manage_page') }}" class="admin-nav-link" data-nav-key="products">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><circle cx="18" cy="9" r="4"></circle><line x1="15" y1="9" x2="13" y2="9"></line></svg>
+                            Sản phẩm
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_page.category_manage_page') }}" class="admin-nav-link" data-nav-key="categories">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v4H4zM4 12h16v8H4z"></path></svg>
+                            Danh mục
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_page.brand_manage_page') }}" class="admin-nav-link" data-nav-key="brands">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"></path></svg>
+                            Thương hiệu
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_page.order_manage_page') }}" class="admin-nav-link" data-nav-key="orders">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"></path><line x1="9" y1="12" x2="16" y2="12"></line><line x1="9" y1="16" x2="16" y2="16"></line></svg>
+                            Đơn hàng
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_page.review_manage_page') }}" class="admin-nav-link" data-nav-key="reviews">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"></polygon></svg>
+                            Đánh giá
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="admin-nav-group-label">Nội dung</p>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="{{ url_for('admin_page.news_manage_page') }}" class="admin-nav-link" data-nav-key="news">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="17" y2="13"></line></svg>
+                            Bài viết
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_page.banner_manage_page') }}" class="admin-nav-link" data-nav-key="banners">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect><circle cx="8" cy="12" r="2"></circle></svg>
+                            Banner
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_page.contact_manage_page') }}" class="admin-nav-link" data-nav-key="contacts">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            Liên hệ
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="admin-nav-group-label">Hệ thống</p>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="{{ url_for('admin_page.user_manage_page') }}" class="admin-nav-link" data-nav-key="users">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Người dùng
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="{{ url_for('home.index') }}" class="admin-sidebar-back-link">&larr; Về trang chủ shop</a>
+            </div>
+        </aside>
+
+        <div class="admin-content-wrapper">
+            <header class="admin-topbar">
+                <button type="button" class="admin-sidebar-toggle" id="admin-sidebar-toggle" aria-label="Đóng/mở menu quản trị" aria-expanded="true" aria-controls="admin-sidebar">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <h1 class="admin-topbar-title" id="admin-page-title">{% block admin_page_title %}Dashboard{% endblock %}</h1>
+
+                <div class="admin-topbar-actions">
+                    <span class="admin-pending-contact-badge hidden" id="admin-pending-contact-badge">0 liên hệ mới</span>
+
+                    <div class="admin-account-menu" id="admin-account-menu">
+                        <button type="button" class="admin-account-trigger" id="admin-account-trigger" aria-haspopup="true" aria-expanded="false">
+                            <span class="admin-account-avatar" id="admin-account-avatar">A</span>
+                            <span class="admin-account-name" id="admin-account-name">Đang tải...</span>
+                        </button>
+                        <div class="admin-account-dropdown hidden" id="admin-account-dropdown">
+                            <a href="{{ url_for('user.profile_page') }}">Hồ sơ cá nhân</a>
+                            <button type="button" id="admin-logout-btn">Đăng xuất</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-main" id="admin-main-content">
+                {% block admin_content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="{{ url_for('static', filename='js/api_client.js') }}" type="module"></script>
+    <script src="{{ url_for('static', filename='js/admin_layout.js') }}" type="module"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý thương hiệu - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý thương hiệu{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <p class="text-muted">Quản lý danh sách thương hiệu kính mắt.</p>
+    <button type="button" class="btn btn-primary" id="open-add-brand-modal-btn">+ Thêm thương hiệu</button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-brand-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách thương hiệu...</span>
+        </div>
+
+        <table class="admin-table" id="admin-brand-table">
+            <thead>
+                <tr>
+                    <th>Logo</th>
+                    <th>Tên thương hiệu</th>
+                    <th>Slug</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-brand-tbody">
+                <!-- Danh sách thương hiệu từ GET /api/admin/brands sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-brand-empty">
+            <p class="text-muted">Chưa có thương hiệu nào được tạo.</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal hidden" id="brand-modal" role="dialog" aria-modal="true" aria-labelledby="brand-modal-title">
+    <div class="modal-overlay" id="brand-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="brand-modal-title">Thêm thương hiệu mới</h3>
+            <button type="button" class="modal-close-btn" id="brand-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="brand-form" class="modal-body">
+            <input type="hidden" id="brand-id-input" value="">
+
+            <div class="form-group">
+                <label for="brand-form-name" class="form-label">Tên thương hiệu</label>
+                <input type="text" id="brand-form-name" name="name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="brand-form-logo-url" class="form-label">Đường dẫn logo <span class="text-muted">(tùy chọn)</span></label>
+                <input type="text" id="brand-form-logo-url" name="logo_url" class="form-control" placeholder="/static/uploads/brands/...">
+            </div>
+
+            <div class="form-group">
+                <label for="brand-form-description" class="form-label">Mô tả <span class="text-muted">(tùy chọn)</span></label>
+                <textarea id="brand-form-description" name="description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="brand-form-is-active" name="is_active" checked>
+                <span>Hiển thị thương hiệu</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="brand-form-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="brand-form-submit-btn">Lưu thương hiệu</button>
+        </form>
+    </div>
+</div>
+
+<template id="admin-brand-row-template">
+    <tr data-brand-id="">
+        <td><img src="" alt="" class="admin-table-thumb admin-brand-logo"></td>
+        <td class="admin-brand-name"></td>
+        <td class="text-mono admin-brand-slug"></td>
+        <td><span class="badge admin-brand-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-outline btn-sm admin-brand-edit-btn">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm admin-brand-delete-btn">Xóa</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_brand.js') }}" type="module"></script>
+{% endblock %}

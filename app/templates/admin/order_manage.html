@@ -1,0 +1,130 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý đơn hàng - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý đơn hàng{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <select id="admin-order-status-filter" class="form-control">
+            <option value="">Tất cả trạng thái</option>
+            <option value="pending">Chờ xác nhận</option>
+            <option value="confirmed">Đã xác nhận</option>
+            <option value="shipping">Đang giao</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+        </select>
+
+        <input type="date" id="admin-order-start-date" class="form-control" aria-label="Từ ngày">
+        <input type="date" id="admin-order-end-date" class="form-control" aria-label="Đến ngày">
+        <button type="button" class="btn btn-outline btn-sm" id="admin-order-filter-btn">Lọc</button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-order-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách đơn hàng...</span>
+        </div>
+
+        <table class="admin-table" id="admin-order-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-order-tbody">
+                <!-- Danh sách đơn hàng từ GET /api/admin/orders sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-order-empty">
+            <p class="text-muted">Không tìm thấy đơn hàng nào phù hợp.</p>
+        </div>
+
+        <nav class="pagination" id="admin-order-pagination" aria-label="Phân trang đơn hàng"></nav>
+    </div>
+</div>
+
+<div class="modal hidden" id="order-detail-modal" role="dialog" aria-modal="true" aria-labelledby="order-detail-modal-title">
+    <div class="modal-overlay" id="order-detail-modal-overlay"></div>
+    <div class="modal-panel modal-panel-lg">
+        <div class="modal-header flex-between">
+            <h3 id="order-detail-modal-title">Chi tiết đơn hàng</h3>
+            <button type="button" class="modal-close-btn" id="order-detail-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="admin-order-detail-info">
+                <dl class="order-detail-info-list" id="admin-order-detail-shipping-info">
+                    <!-- Thông tin người nhận, địa chỉ sẽ được JavaScript nạp động vào đây -->
+                </dl>
+            </div>
+
+            <table class="admin-table" id="admin-order-detail-items-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-order-detail-items-tbody">
+                    <!-- Chi tiết sản phẩm trong đơn sẽ được JavaScript nạp động vào đây -->
+                </tbody>
+            </table>
+
+            <div class="admin-order-detail-totals" id="admin-order-detail-totals">
+                <!-- Tạm tính, phí ship, giảm giá, tổng cộng sẽ được JavaScript nạp động vào đây -->
+            </div>
+
+            <div class="form-group mt-4">
+                <label for="order-status-update-select" class="form-label">Cập nhật trạng thái đơn hàng</label>
+                <select id="order-status-update-select" class="form-control">
+                    <option value="pending">Chờ xác nhận</option>
+                    <option value="confirmed">Đã xác nhận</option>
+                    <option value="shipping">Đang giao</option>
+                    <option value="completed">Hoàn thành</option>
+                    <option value="cancelled">Đã hủy</option>
+                </select>
+            </div>
+
+            <div class="alert alert-danger hidden" id="order-status-update-error-alert" role="alert"></div>
+
+            <button type="button" class="btn btn-primary" id="order-status-update-btn">Cập nhật trạng thái</button>
+        </div>
+    </div>
+</div>
+
+<template id="admin-order-row-template">
+    <tr data-order-id="">
+        <td class="text-mono admin-order-code"></td>
+        <td class="admin-order-customer"></td>
+        <td class="admin-order-date"></td>
+        <td class="text-mono admin-order-total"></td>
+        <td class="admin-order-payment-method"></td>
+        <td><span class="badge admin-order-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-outline btn-sm admin-order-view-btn">Xem chi tiết</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_order.js') }}" type="module"></script>
+{% endblock %}

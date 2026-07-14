@@ -1,0 +1,104 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý liên hệ - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý liên hệ{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <select id="admin-contact-status-filter" class="form-control">
+            <option value="">Tất cả trạng thái</option>
+            <option value="new">Mới gửi</option>
+            <option value="processing">Đang xử lý</option>
+            <option value="resolved">Đã xử lý</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-contact-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách liên hệ...</span>
+        </div>
+
+        <table class="admin-table" id="admin-contact-table">
+            <thead>
+                <tr>
+                    <th>Người gửi</th>
+                    <th>Email</th>
+                    <th>Chủ đề</th>
+                    <th>Ngày gửi</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-contact-tbody">
+                <!-- Danh sách liên hệ từ GET /api/admin/contacts sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-contact-empty">
+            <p class="text-muted">Không có liên hệ nào phù hợp.</p>
+        </div>
+
+        <nav class="pagination" id="admin-contact-pagination" aria-label="Phân trang liên hệ"></nav>
+    </div>
+</div>
+
+<div class="modal hidden" id="contact-detail-modal" role="dialog" aria-modal="true" aria-labelledby="contact-detail-modal-title">
+    <div class="modal-overlay" id="contact-detail-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="contact-detail-modal-title">Chi tiết liên hệ</h3>
+            <button type="button" class="modal-close-btn" id="contact-detail-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <dl class="order-detail-info-list" id="contact-detail-info">
+                <!-- Thông tin chi tiết liên hệ sẽ được JavaScript nạp động vào đây -->
+            </dl>
+
+            <div class="form-group mt-4">
+                <label for="contact-status-update-select" class="form-label">Cập nhật trạng thái xử lý</label>
+                <select id="contact-status-update-select" class="form-control">
+                    <option value="new">Mới gửi</option>
+                    <option value="processing">Đang xử lý</option>
+                    <option value="resolved">Đã xử lý</option>
+                </select>
+            </div>
+
+            <div class="alert alert-danger hidden" id="contact-status-update-error-alert" role="alert"></div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="btn btn-primary" id="contact-status-update-btn">Cập nhật trạng thái</button>
+                <button type="button" class="btn btn-danger" id="contact-detail-delete-btn">Xóa liên hệ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="admin-contact-row-template">
+    <tr data-contact-id="">
+        <td class="admin-contact-full-name"></td>
+        <td class="admin-contact-email"></td>
+        <td class="admin-contact-subject"></td>
+        <td class="admin-contact-date"></td>
+        <td><span class="badge admin-contact-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-outline btn-sm admin-contact-view-btn">Xem chi tiết</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_contact.js') }}" type="module"></script>
+{% endblock %}

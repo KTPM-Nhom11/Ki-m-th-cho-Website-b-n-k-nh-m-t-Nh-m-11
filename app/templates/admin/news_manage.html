@@ -1,0 +1,117 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý bài viết - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý bài viết{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <select id="admin-news-status-filter" class="form-control">
+            <option value="">Tất cả</option>
+            <option value="true">Đã xuất bản</option>
+            <option value="false">Bản nháp</option>
+        </select>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="open-add-news-modal-btn">+ Viết bài mới</button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-news-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách bài viết...</span>
+        </div>
+
+        <table class="admin-table" id="admin-news-table">
+            <thead>
+                <tr>
+                    <th>Ảnh đại diện</th>
+                    <th>Tiêu đề</th>
+                    <th>Tác giả</th>
+                    <th>Ngày tạo</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-news-tbody">
+                <!-- Danh sách bài viết từ GET /api/admin/news sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-news-empty">
+            <p class="text-muted">Chưa có bài viết nào được tạo.</p>
+        </div>
+
+        <nav class="pagination" id="admin-news-pagination" aria-label="Phân trang bài viết"></nav>
+    </div>
+</div>
+
+<div class="modal hidden" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="modal-overlay" id="news-modal-overlay"></div>
+    <div class="modal-panel modal-panel-lg">
+        <div class="modal-header flex-between">
+            <h3 id="news-modal-title">Viết bài mới</h3>
+            <button type="button" class="modal-close-btn" id="news-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="news-form" class="modal-body">
+            <input type="hidden" id="news-id-input" value="">
+
+            <div class="form-group">
+                <label for="news-form-title" class="form-label">Tiêu đề bài viết</label>
+                <input type="text" id="news-form-title" name="title" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="news-form-thumbnail" class="form-label">Đường dẫn ảnh đại diện <span class="text-muted">(tùy chọn)</span></label>
+                <input type="text" id="news-form-thumbnail" name="thumbnail_url" class="form-control" placeholder="/static/uploads/news/...">
+            </div>
+
+            <div class="form-group">
+                <label for="news-form-summary" class="form-label">Tóm tắt <span class="text-muted">(tùy chọn)</span></label>
+                <textarea id="news-form-summary" name="summary" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="news-form-content" class="form-label">Nội dung bài viết</label>
+                <textarea id="news-form-content" name="content" class="form-control" rows="10" required></textarea>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="news-form-publish-immediately">
+                <span>Xuất bản ngay sau khi lưu</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="news-form-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="news-form-submit-btn">Lưu bài viết</button>
+        </form>
+    </div>
+</div>
+
+<template id="admin-news-row-template">
+    <tr data-news-id="">
+        <td><img src="" alt="" class="admin-table-thumb admin-news-thumb"></td>
+        <td class="admin-news-title"></td>
+        <td class="admin-news-author"></td>
+        <td class="admin-news-date"></td>
+        <td><span class="badge admin-news-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-ghost btn-sm admin-news-toggle-publish-btn">Xuất bản/Gỡ</button>
+            <button type="button" class="btn btn-outline btn-sm admin-news-edit-btn">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm admin-news-delete-btn">Xóa</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_news.js') }}" type="module"></script>
+{% endblock %}

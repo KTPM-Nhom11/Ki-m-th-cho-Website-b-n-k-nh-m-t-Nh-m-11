@@ -1,0 +1,81 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Chi tiết bài viết - Eyewear Shop{% endblock %}
+{% block meta_description %}Đọc bài viết kiến thức kính mắt chi tiết tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/news.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="section news-detail-section">
+    <div class="container">
+
+        <div class="news-detail-loading spinner-overlay" id="news-detail-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải bài viết...</span>
+        </div>
+
+        <div class="news-detail-not-found hidden" id="news-detail-not-found">
+            <p>Không tìm thấy bài viết bạn đang tìm kiếm.</p>
+            <a href="{{ url_for('news.list_news') }}" class="btn btn-outline btn-sm">Quay lại danh sách bài viết</a>
+        </div>
+
+        <article class="news-detail-article hidden" id="news-detail-article">
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ url_for('home.index') }}">Trang chủ</a>
+                <span aria-hidden="true">/</span>
+                <a href="{{ url_for('news.list_news') }}">Tin tức</a>
+                <span aria-hidden="true">/</span>
+                <span id="news-detail-breadcrumb-title"></span>
+            </nav>
+
+            <header class="news-detail-header">
+                <p class="eyebrow" id="news-detail-date"></p>
+                <h1 id="news-detail-title"></h1>
+                <p class="text-muted" id="news-detail-author"></p>
+            </header>
+
+            <div class="news-detail-thumb">
+                <img src="" alt="" id="news-detail-thumb-image">
+            </div>
+
+            <div class="news-detail-content" id="news-detail-content">
+                <!-- Nội dung bài viết đầy đủ sẽ được JavaScript nạp động vào đây -->
+            </div>
+
+            <div class="lens-divider" aria-hidden="true">
+                <span class="lens-divider-mark"></span>
+            </div>
+
+            <div class="news-detail-share">
+                <span class="text-muted">Chia sẻ bài viết:</span>
+                <div class="news-detail-share-buttons" id="news-detail-share-buttons">
+                    <!-- Nút chia sẻ mạng xã hội sẽ được JavaScript nạp động vào đây -->
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+<section class="section news-recent-section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Có thể bạn quan tâm</p>
+            <h2>Bài viết khác</h2>
+        </div>
+
+        <div class="news-list-grid" id="news-recent-grid">
+            <!-- Bài viết khác từ GET /api/news/recent sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/news.js') }}" type="module"></script>
+{% endblock %}

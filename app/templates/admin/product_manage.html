@@ -1,0 +1,218 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Quản lý sản phẩm - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Quản lý sản phẩm{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <input type="search" id="admin-product-search" class="form-control" placeholder="Tìm theo tên sản phẩm...">
+
+        <select id="admin-product-category-filter" class="form-control">
+            <option value="">Tất cả danh mục</option>
+            <!-- Danh sách danh mục sẽ được JavaScript nạp động vào đây -->
+        </select>
+
+        <select id="admin-product-brand-filter" class="form-control">
+            <option value="">Tất cả thương hiệu</option>
+            <!-- Danh sách thương hiệu sẽ được JavaScript nạp động vào đây -->
+        </select>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="open-add-product-modal-btn">+ Thêm sản phẩm</button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-product-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách sản phẩm...</span>
+        </div>
+
+        <table class="admin-table" id="admin-product-table">
+            <thead>
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>SKU</th>
+                    <th>Danh mục</th>
+                    <th>Thương hiệu</th>
+                    <th>Giá</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-product-tbody">
+                <!-- Danh sách sản phẩm từ GET /api/admin/products sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-product-empty">
+            <p class="text-muted">Không tìm thấy sản phẩm nào.</p>
+        </div>
+
+        <nav class="pagination" id="admin-product-pagination" aria-label="Phân trang sản phẩm"></nav>
+    </div>
+</div>
+
+<div class="modal hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-overlay" id="product-modal-overlay"></div>
+    <div class="modal-panel modal-panel-lg">
+        <div class="modal-header flex-between">
+            <h3 id="product-modal-title">Thêm sản phẩm mới</h3>
+            <button type="button" class="modal-close-btn" id="product-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="product-form" class="modal-body">
+            <input type="hidden" id="product-id-input" value="">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="product-form-name" class="form-label">Tên sản phẩm</label>
+                    <input type="text" id="product-form-name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-form-sku" class="form-label">Mã SKU</label>
+                    <input type="text" id="product-form-sku" name="sku" class="form-control" required placeholder="VD: EYE-0051">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="product-form-category" class="form-label">Danh mục</label>
+                    <select id="product-form-category" name="category_id" class="form-control" required>
+                        <!-- Danh sách danh mục sẽ được JavaScript nạp động vào đây -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-form-brand" class="form-label">Thương hiệu</label>
+                    <select id="product-form-brand" name="brand_id" class="form-control" required>
+                        <!-- Danh sách thương hiệu sẽ được JavaScript nạp động vào đây -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="product-form-price" class="form-label">Giá bán (₫)</label>
+                    <input type="number" id="product-form-price" name="price" class="form-control" required min="0" step="1000">
+                </div>
+                <div class="form-group">
+                    <label for="product-form-sale-price" class="form-label">Giá khuyến mãi (₫) <span class="text-muted">(tùy chọn)</span></label>
+                    <input type="number" id="product-form-sale-price" name="sale_price" class="form-control" min="0" step="1000">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="product-form-stock" class="form-label">Số lượng tồn kho</label>
+                    <input type="number" id="product-form-stock" name="stock_quantity" class="form-control" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="product-form-gender" class="form-label">Giới tính</label>
+                    <select id="product-form-gender" name="gender" class="form-control">
+                        <option value="unisex">Unisex</option>
+                        <option value="male">Nam</option>
+                        <option value="female">Nữ</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="product-form-frame-shape" class="form-label">Hình dáng gọng</label>
+                    <input type="text" id="product-form-frame-shape" name="frame_shape" class="form-control" placeholder="VD: vuông, tròn, oval">
+                </div>
+                <div class="form-group">
+                    <label for="product-form-frame-material" class="form-label">Chất liệu gọng</label>
+                    <input type="text" id="product-form-frame-material" name="frame_material" class="form-control" placeholder="VD: nhựa, kim loại, titan">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="product-form-description" class="form-label">Mô tả sản phẩm</label>
+                <textarea id="product-form-description" name="description" class="form-control" rows="4"></textarea>
+            </div>
+
+            <label class="filter-checkbox-option">
+                <input type="checkbox" id="product-form-is-active" name="is_active" checked>
+                <span>Hiển thị sản phẩm (đang bán)</span>
+            </label>
+
+            <div class="alert alert-danger hidden" id="product-form-error-alert" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4" id="product-form-submit-btn">Lưu sản phẩm</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal hidden" id="product-image-modal" role="dialog" aria-modal="true" aria-labelledby="product-image-modal-title">
+    <div class="modal-overlay" id="product-image-modal-overlay"></div>
+    <div class="modal-panel">
+        <div class="modal-header flex-between">
+            <h3 id="product-image-modal-title">Quản lý ảnh sản phẩm</h3>
+            <button type="button" class="modal-close-btn" id="product-image-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="product-image-manage-grid" id="product-image-manage-grid">
+                <!-- Danh sách ảnh hiện có của sản phẩm sẽ được JavaScript nạp động vào đây -->
+            </div>
+
+            <form id="product-image-upload-form" class="mt-4">
+                <input type="hidden" id="product-image-target-id" value="">
+                <div class="form-group">
+                    <label for="product-image-file-input" class="form-label">Thêm ảnh mới</label>
+                    <input type="file" id="product-image-file-input" name="image" class="form-control" accept="image/png,image/jpeg,image/webp" required>
+                </div>
+                <label class="filter-checkbox-option">
+                    <input type="checkbox" id="product-image-is-primary">
+                    <span>Đặt làm ảnh đại diện chính</span>
+                </label>
+                <div class="alert alert-danger hidden" id="product-image-error-alert" role="alert"></div>
+                <button type="submit" class="btn btn-primary btn-sm mt-2" id="product-image-upload-btn">Tải ảnh lên</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<template id="admin-product-row-template">
+    <tr data-product-id="">
+        <td><img src="" alt="" class="admin-table-thumb admin-product-thumb"></td>
+        <td class="admin-product-name"></td>
+        <td class="text-mono admin-product-sku"></td>
+        <td class="admin-product-category"></td>
+        <td class="admin-product-brand"></td>
+        <td class="text-mono admin-product-price"></td>
+        <td class="admin-product-stock"></td>
+        <td><span class="badge admin-product-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-ghost btn-sm admin-product-image-btn">Ảnh</button>
+            <button type="button" class="btn btn-outline btn-sm admin-product-edit-btn">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm admin-product-delete-btn">Xóa</button>
+        </td>
+    </tr>
+</template>
+
+<template id="admin-product-image-item-template">
+    <div class="product-image-manage-item">
+        <img src="" alt="" class="product-image-manage-thumb">
+        <span class="badge badge-neutral product-image-manage-primary-badge hidden">Chính</span>
+        <div class="product-image-manage-actions">
+            <button type="button" class="btn btn-ghost btn-sm product-image-set-primary-btn">Đặt chính</button>
+            <button type="button" class="btn btn-danger btn-sm product-image-delete-btn">Xóa</button>
+        </div>
+    </div>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_product.js') }}" type="module"></script>
+{% endblock %}

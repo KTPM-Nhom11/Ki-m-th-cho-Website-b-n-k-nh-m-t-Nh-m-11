@@ -1,0 +1,579 @@
+/* ============================================================
+   ADMIN.CSS — Style cho toàn bộ khu vực quản trị
+   (layouts/admin_base.html và templates/admin/*.html)
+   Phụ thuộc base.css cho design tokens và component nền tảng.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. ADMIN LAYOUT SHELL
+   ------------------------------------------------------------ */
+.admin-body {
+    background-color: var(--color-surface-alt);
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ------------------------------------------------------------
+   2. ADMIN SIDEBAR
+   ------------------------------------------------------------ */
+.admin-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: var(--color-primary-dark);
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    transition: transform var(--transition-base), width var(--transition-base);
+}
+
+.admin-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-5);
+}
+
+.admin-sidebar-logo .site-logo-text {
+    color: var(--color-surface);
+}
+
+.admin-sidebar-logo .site-logo-mark::before,
+.admin-sidebar-logo .site-logo-mark::after {
+    border-color: var(--color-surface);
+}
+
+.admin-nav {
+    flex: 1;
+    padding: 0 var(--space-3) var(--space-5);
+}
+
+.admin-nav-group-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.4);
+    padding: var(--space-4) var(--space-3) var(--space-2);
+}
+
+.admin-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
+    color: rgba(255, 255, 255, 0.75);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.admin-nav-link svg {
+    flex-shrink: 0;
+}
+
+.admin-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--color-surface);
+}
+
+.admin-nav-link.is-active {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.admin-sidebar-footer {
+    padding: var(--space-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-back-link {
+    font-size: var(--fs-xs);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-sidebar-back-link:hover {
+    color: var(--color-surface);
+}
+
+@media (max-width: 1024px) {
+    .admin-sidebar {
+        position: fixed;
+        z-index: 300;
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+}
+
+/* ------------------------------------------------------------
+   3. ADMIN CONTENT WRAPPER
+   ------------------------------------------------------------ */
+.admin-content-wrapper {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------------------------------------------------
+   4. ADMIN TOPBAR
+   ------------------------------------------------------------ */
+.admin-topbar {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-inline: var(--space-6);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.admin-sidebar-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    width: 28px;
+}
+
+.admin-sidebar-toggle span {
+    height: 2px;
+    background-color: var(--color-ink);
+    border-radius: 1px;
+}
+
+@media (max-width: 1024px) {
+    .admin-sidebar-toggle {
+        display: flex;
+    }
+}
+
+.admin-topbar-title {
+    font-size: var(--fs-lg);
+    margin: 0;
+}
+
+.admin-topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.admin-pending-contact-badge {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+}
+
+.admin-account-menu {
+    position: relative;
+}
+
+.admin-account-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-md);
+}
+
+.admin-account-trigger:hover {
+    background-color: var(--color-surface-alt);
+}
+
+.admin-account-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.admin-account-name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.admin-account-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-2);
+    z-index: 60;
+}
+
+.admin-account-dropdown a,
+.admin-account-dropdown button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--fs-sm);
+    border-radius: var(--radius-sm);
+}
+
+.admin-account-dropdown a:hover,
+.admin-account-dropdown button:hover {
+    background-color: var(--color-surface-alt);
+}
+
+/* ------------------------------------------------------------
+   5. ADMIN MAIN CONTENT
+   ------------------------------------------------------------ */
+.admin-main {
+    flex: 1;
+    padding: var(--space-6);
+}
+
+/* ------------------------------------------------------------
+   6. ADMIN TOOLBAR
+   ------------------------------------------------------------ */
+.admin-toolbar {
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.admin-toolbar-filters {
+    flex-wrap: wrap;
+}
+
+.admin-toolbar-filters .form-control {
+    width: auto;
+    min-width: 160px;
+}
+
+/* ------------------------------------------------------------
+   7. ADMIN TABLE
+   ------------------------------------------------------------ */
+.admin-table {
+    width: 100%;
+    font-size: var(--fs-sm);
+}
+
+.admin-table thead th {
+    text-align: left;
+    padding: var(--space-3) var(--space-3);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-slate);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table tbody td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+    background-color: var(--color-surface-alt);
+}
+
+.admin-table-thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+}
+
+.admin-table-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.admin-table-empty {
+    text-align: center;
+    padding: var(--space-7) var(--space-4);
+    color: var(--color-slate);
+}
+
+.admin-table-loading {
+    padding-block: var(--space-6);
+}
+
+@media (max-width: 900px) {
+    .admin-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* ------------------------------------------------------------
+   8. DASHBOARD STAT CARDS
+   ------------------------------------------------------------ */
+.admin-dashboard-toolbar {
+    margin-bottom: var(--space-5);
+}
+
+.admin-dashboard-period-select {
+    width: 220px;
+}
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.admin-stat-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.admin-stat-card-highlight {
+    border-color: var(--color-accent);
+    background-color: var(--color-warning-bg);
+}
+
+.admin-stat-card-label {
+    font-size: var(--fs-xs);
+    color: var(--color-slate);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.admin-stat-card-value {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.admin-stat-card-period {
+    font-size: var(--fs-xs);
+    color: var(--color-slate);
+}
+
+@media (max-width: 1200px) {
+    .admin-stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ------------------------------------------------------------
+   9. DASHBOARD GRID (biểu đồ + best seller)
+   ------------------------------------------------------------ */
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-5);
+}
+
+.admin-dashboard-panel h3 {
+    margin-bottom: var(--space-4);
+}
+
+@media (max-width: 900px) {
+    .admin-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------------------------------------
+   10. ORDER STATUS BAR CHART
+   ------------------------------------------------------------ */
+.admin-order-status-bar-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 40px;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.admin-order-status-bar-label {
+    font-size: var(--fs-xs);
+    color: var(--color-slate);
+}
+
+.admin-order-status-bar-track {
+    height: 10px;
+    background-color: var(--color-surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.admin-order-status-bar-fill {
+    height: 100%;
+    background-color: var(--color-accent);
+    border-radius: 999px;
+}
+
+.admin-order-status-bar-value {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ------------------------------------------------------------
+   11. BEST SELLER LIST
+   ------------------------------------------------------------ */
+.admin-best-seller-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.admin-best-seller-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.admin-best-seller-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    flex-shrink: 0;
+}
+
+.admin-best-seller-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-best-seller-name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-best-seller-sold {
+    font-size: var(--fs-xs);
+}
+
+/* ------------------------------------------------------------
+   12. ORDER DETAIL MODAL (order_manage.html)
+   ------------------------------------------------------------ */
+.admin-order-detail-info {
+    margin-bottom: var(--space-5);
+}
+
+.admin-order-detail-totals {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+}
+
+/* ------------------------------------------------------------
+   13. PRODUCT IMAGE MANAGE MODAL
+   ------------------------------------------------------------ */
+.product-image-manage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+}
+
+.product-image-manage-item {
+    position: relative;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.product-image-manage-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.product-image-manage-primary-badge {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+}
+
+.product-image-manage-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+}
+
+/* ------------------------------------------------------------
+   14. GENERIC STATUS BADGE COLORS FOR ADMIN TABLES
+   ------------------------------------------------------------ */
+.badge-status-active,
+.badge-status-published,
+.badge-status-visible {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.badge-status-inactive,
+.badge-status-draft,
+.badge-status-hidden {
+    background-color: var(--color-surface-alt);
+    color: var(--color-slate);
+}
+
+.badge-status-new {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.badge-status-processing {
+    background-color: #E4ECF3;
+    color: var(--color-primary);
+}
+
+.badge-status-resolved {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}

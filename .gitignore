@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+env/
+.venv/
+flask_session/
+instance/
+app/static/uploads/products/*
+!app/static/uploads/products/.gitkeep
+.vscode/
+.idea/
+*.log
+migrations/versions/*
+!migrations/versions/.gitkeep

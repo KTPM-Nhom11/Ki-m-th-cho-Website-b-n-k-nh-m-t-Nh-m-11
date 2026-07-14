@@ -1,0 +1,110 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Giỏ hàng - Eyewear Shop{% endblock %}
+{% block meta_description %}Xem lại giỏ hàng của bạn trước khi tiến hành thanh toán tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">Đơn hàng</p>
+        <h1>Giỏ hàng của bạn</h1>
+    </div>
+</section>
+
+<section class="section cart-section">
+    <div class="container">
+
+        <div class="cart-loading spinner-overlay" id="cart-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải giỏ hàng...</span>
+        </div>
+
+        <div class="cart-empty-state hidden" id="cart-empty-state">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <h3>Giỏ hàng của bạn đang trống</h3>
+            <p class="text-muted">Hãy khám phá bộ sưu tập kính mắt của chúng tôi và thêm sản phẩm yêu thích vào giỏ.</p>
+            <a href="{{ url_for('product.list_products') }}" class="btn btn-primary">Khám phá sản phẩm</a>
+        </div>
+
+        <div class="cart-layout hidden" id="cart-layout">
+
+            <div class="cart-items-panel">
+                <div class="cart-items-header flex-between">
+                    <h3>Sản phẩm (<span id="cart-item-count">0</span>)</h3>
+                    <button type="button" class="btn btn-ghost btn-sm" id="clear-cart-btn">Xóa toàn bộ giỏ hàng</button>
+                </div>
+
+                <ul class="cart-item-list" id="cart-item-list">
+                    <!-- Danh sách sản phẩm trong giỏ từ GET /api/cart sẽ được JavaScript nạp động vào đây -->
+                </ul>
+            </div>
+
+            <aside class="cart-summary-panel">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Tóm tắt đơn hàng</h3>
+
+                        <div class="cart-summary-row flex-between">
+                            <span class="text-muted">Tạm tính</span>
+                            <span class="text-mono" id="cart-summary-subtotal">0₫</span>
+                        </div>
+
+                        <div class="cart-summary-row flex-between">
+                            <span class="text-muted">Số lượng sản phẩm</span>
+                            <span id="cart-summary-quantity">0</span>
+                        </div>
+
+                        <p class="form-hint">Phí vận chuyển và giảm giá (nếu có) sẽ được tính ở bước đặt hàng.</p>
+
+                        <div class="lens-divider" aria-hidden="true">
+                            <span class="lens-divider-mark"></span>
+                        </div>
+
+                        <div class="cart-summary-row flex-between cart-summary-total">
+                            <span>Tổng cộng</span>
+                            <span class="text-mono" id="cart-summary-total">0₫</span>
+                        </div>
+
+                        <a href="{{ url_for('order.checkout_page') }}" class="btn btn-accent btn-block mt-4" id="checkout-btn">Tiến hành đặt hàng</a>
+                        <a href="{{ url_for('product.list_products') }}" class="btn btn-outline btn-block mt-2">Tiếp tục mua sắm</a>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+<template id="cart-item-template">
+    <li class="cart-item" data-cart-item-id="">
+        <img src="" alt="" class="cart-item-image">
+
+        <div class="cart-item-info">
+            <a href="" class="cart-item-name"></a>
+            <span class="text-mono cart-item-unit-price"></span>
+        </div>
+
+        <div class="quantity-stepper cart-item-quantity">
+            <button type="button" class="quantity-stepper-btn cart-item-decrease-btn" aria-label="Giảm số lượng">&minus;</button>
+            <input type="number" class="quantity-stepper-input cart-item-quantity-input" value="1" min="1" max="20">
+            <button type="button" class="quantity-stepper-btn cart-item-increase-btn" aria-label="Tăng số lượng">&plus;</button>
+        </div>
+
+        <span class="text-mono cart-item-line-total"></span>
+
+        <button type="button" class="cart-item-remove-btn" aria-label="Xóa sản phẩm khỏi giỏ hàng">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+        </button>
+    </li>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/cart.js') }}" type="module"></script>
+{% endblock %}

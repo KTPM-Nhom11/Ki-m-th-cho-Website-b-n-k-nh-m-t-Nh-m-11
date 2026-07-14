@@ -1,0 +1,151 @@
+/* ============================================================
+   NEWS.CSS — Style cho list.html, detail.html
+   (thư mục templates/news/)
+   Phụ thuộc base.css cho design tokens và component nền tảng.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. NEWS LIST GRID
+   ------------------------------------------------------------ */
+.news-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+}
+
+.news-card-thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-surface-alt);
+}
+
+.news-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.news-card:hover .news-card-image {
+    transform: scale(1.04);
+}
+
+.news-card-date {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+}
+
+.news-card-title {
+    margin-block: var(--space-2);
+    font-size: var(--fs-md);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-card-summary {
+    font-size: var(--fs-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .news-list-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .news-list-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------------------------------------
+   2. NEWS DETAIL ARTICLE
+   ------------------------------------------------------------ */
+.news-detail-article {
+    max-width: 760px;
+    margin-inline: auto;
+    padding-block: var(--space-6);
+}
+
+.news-detail-header {
+    margin-block: var(--space-5);
+    text-align: center;
+}
+
+.news-detail-header h1 {
+    margin-block: var(--space-3);
+}
+
+.news-detail-thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--space-6);
+    background-color: var(--color-surface-alt);
+}
+
+.news-detail-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-detail-content {
+    font-size: var(--fs-md);
+    line-height: 1.8;
+    color: var(--color-ink);
+}
+
+.news-detail-content p {
+    margin-bottom: var(--space-4);
+    color: var(--color-ink);
+}
+
+.news-detail-content h2,
+.news-detail-content h3 {
+    margin-block: var(--space-6) var(--space-3);
+}
+
+.news-detail-share {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+.news-detail-share-buttons {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.news-detail-share-buttons a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink-soft);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.news-detail-share-buttons a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+/* ------------------------------------------------------------
+   3. NEWS RECENT SECTION
+   ------------------------------------------------------------ */
+.news-recent-section {
+    background-color: var(--color-surface-alt);
+}

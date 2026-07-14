@@ -1,0 +1,136 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Dashboard - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-dashboard-toolbar flex-between">
+    <div class="admin-dashboard-period-select">
+        <label for="dashboard-period-select" class="form-label sr-only">Khoảng thời gian</label>
+        <select id="dashboard-period-select" class="form-control">
+            <option value="7">7 ngày gần nhất</option>
+            <option value="30" selected>30 ngày gần nhất</option>
+            <option value="90">90 ngày gần nhất</option>
+            <option value="365">365 ngày gần nhất</option>
+        </select>
+    </div>
+</div>
+
+<div class="admin-dashboard-loading spinner-overlay" id="dashboard-loading">
+    <span class="spinner" aria-hidden="true"></span>
+    <span class="sr-only">Đang tải số liệu thống kê...</span>
+</div>
+
+<div class="admin-dashboard-content hidden" id="admin-dashboard-content">
+
+    <div class="admin-stat-grid">
+        <div class="admin-stat-card">
+            <span class="admin-stat-card-label">Tổng doanh thu</span>
+            <span class="admin-stat-card-value text-mono" id="stat-total-revenue">0₫</span>
+            <span class="admin-stat-card-period" id="stat-revenue-period"></span>
+        </div>
+
+        <div class="admin-stat-card">
+            <span class="admin-stat-card-label">Đơn chờ xác nhận</span>
+            <span class="admin-stat-card-value" id="stat-pending-orders">0</span>
+        </div>
+
+        <div class="admin-stat-card">
+            <span class="admin-stat-card-label">Đơn đang giao</span>
+            <span class="admin-stat-card-value" id="stat-shipping-orders">0</span>
+        </div>
+
+        <div class="admin-stat-card">
+            <span class="admin-stat-card-label">Đơn hoàn thành</span>
+            <span class="admin-stat-card-value" id="stat-completed-orders">0</span>
+        </div>
+
+        <div class="admin-stat-card">
+            <span class="admin-stat-card-label">Đơn đã hủy</span>
+            <span class="admin-stat-card-value" id="stat-cancelled-orders">0</span>
+        </div>
+
+        <div class="admin-stat-card admin-stat-card-highlight">
+            <span class="admin-stat-card-label">Liên hệ chưa xử lý</span>
+            <span class="admin-stat-card-value" id="stat-pending-contacts">0</span>
+        </div>
+    </div>
+
+    <div class="admin-dashboard-grid">
+
+        <div class="card admin-dashboard-panel">
+            <div class="card-body">
+                <h3>Tỷ lệ trạng thái đơn hàng</h3>
+                <div class="admin-order-status-chart" id="admin-order-status-chart">
+                    <!-- Biểu đồ tỷ lệ trạng thái đơn hàng sẽ được JavaScript nạp động vào đây -->
+                </div>
+            </div>
+        </div>
+
+        <div class="card admin-dashboard-panel">
+            <div class="card-body">
+                <h3>Sản phẩm bán chạy nhất</h3>
+                <ul class="admin-best-seller-list" id="admin-best-seller-list">
+                    <!-- Danh sách sản phẩm bán chạy từ GET /api/products/best-sellers sẽ được JavaScript nạp động vào đây -->
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card admin-dashboard-panel mt-6">
+        <div class="card-body">
+            <div class="flex-between">
+                <h3>Đơn hàng gần đây</h3>
+                <a href="{{ url_for('admin_page.order_manage_page') }}" class="btn btn-outline btn-sm">Xem tất cả</a>
+            </div>
+
+            <table class="admin-table" id="admin-recent-orders-table">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-recent-orders-tbody">
+                    <!-- Đơn hàng gần đây sẽ được JavaScript nạp động vào đây -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<template id="admin-best-seller-item-template">
+    <li class="admin-best-seller-item">
+        <img src="" alt="" class="admin-best-seller-image">
+        <div class="admin-best-seller-info">
+            <span class="admin-best-seller-name"></span>
+            <span class="text-muted admin-best-seller-sold"></span>
+        </div>
+    </li>
+</template>
+
+<template id="admin-order-status-bar-template">
+    <div class="admin-order-status-bar-row">
+        <span class="admin-order-status-bar-label"></span>
+        <div class="admin-order-status-bar-track">
+            <div class="admin-order-status-bar-fill"></div>
+        </div>
+        <span class="admin-order-status-bar-value"></span>
+    </div>
+</template>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}" type="module"></script>
+{% endblock %}

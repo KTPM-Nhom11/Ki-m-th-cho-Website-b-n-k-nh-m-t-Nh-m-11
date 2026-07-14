@@ -1,0 +1,71 @@
+/* ============================================================
+   CONTACT.CSS — Style cho contact.html (templates/contact/)
+   Phụ thuộc base.css cho design tokens và component nền tảng.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CONTACT LAYOUT
+   ------------------------------------------------------------ */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-7);
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------------------------------------
+   2. CONTACT INFO PANEL
+   ------------------------------------------------------------ */
+.contact-info-item {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.contact-info-item svg {
+    color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.contact-info-item h4 {
+    margin-bottom: var(--space-1);
+    font-size: var(--fs-sm);
+}
+
+/* ------------------------------------------------------------
+   3. CONTACT HISTORY BLOCK
+   ------------------------------------------------------------ */
+.contact-history-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.contact-history-item {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.contact-history-item-subject {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+}
+
+.contact-history-item-date {
+    font-size: var(--fs-xs);
+    margin-top: var(--space-1);
+}
+
+/* ------------------------------------------------------------
+   4. CONTACT FORM PANEL
+   ------------------------------------------------------------ */
+.contact-form-panel .card-body {
+    padding: var(--space-6);
+}

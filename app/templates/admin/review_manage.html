@@ -1,0 +1,75 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Kiểm duyệt đánh giá - Quản trị Eyewear Shop{% endblock %}
+{% block admin_page_title %}Kiểm duyệt đánh giá{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-toolbar flex-between">
+    <div class="admin-toolbar-filters flex gap-3">
+        <select id="admin-review-visibility-filter" class="form-control">
+            <option value="">Tất cả</option>
+            <option value="true">Đang hiển thị</option>
+            <option value="false">Đã ẩn</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="admin-table-loading spinner-overlay" id="admin-review-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="sr-only">Đang tải danh sách đánh giá...</span>
+        </div>
+
+        <table class="admin-table" id="admin-review-table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Người đánh giá</th>
+                    <th>Điểm</th>
+                    <th>Nội dung</th>
+                    <th>Ngày gửi</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="admin-review-tbody">
+                <!-- Danh sách đánh giá từ GET /api/admin/reviews sẽ được JavaScript nạp động vào đây -->
+            </tbody>
+        </table>
+
+        <div class="admin-table-empty hidden" id="admin-review-empty">
+            <p class="text-muted">Không có đánh giá nào phù hợp.</p>
+        </div>
+
+        <nav class="pagination" id="admin-review-pagination" aria-label="Phân trang đánh giá"></nav>
+    </div>
+</div>
+
+<template id="admin-review-row-template">
+    <tr data-review-id="">
+        <td class="admin-review-product"></td>
+        <td class="admin-review-reviewer"></td>
+        <td class="admin-review-rating">
+            <!-- Số sao sẽ được JavaScript nạp động vào đây -->
+        </td>
+        <td class="admin-review-comment"></td>
+        <td class="admin-review-date"></td>
+        <td><span class="badge admin-review-status"></span></td>
+        <td class="admin-table-actions">
+            <button type="button" class="btn btn-outline btn-sm admin-review-toggle-visibility-btn">Ẩn/Hiện</button>
+            <button type="button" class="btn btn-danger btn-sm admin-review-delete-btn">Xóa</button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_review.js') }}" type="module"></script>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Eyewear Shop - Kính mắt chính hãng, phong cách của bạn{% endblock %}
+{% block meta_description %}Khám phá bộ sưu tập gọng kính, kính râm, kính áp tròng chính hãng từ Ray-Ban, Gucci, Oakley và nhiều thương hiệu nổi tiếng tại Eyewear Shop.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-slider" id="hero-slider" aria-label="Banner khuyến mãi">
+    <!-- Banner từ GET /api/banners?position=home_slider sẽ được JavaScript nạp động vào đây -->
+    <div class="hero-slider-skeleton skeleton" aria-hidden="true"></div>
+</section>
+
+<section class="section category-quick-section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Danh mục</p>
+            <h2>Bạn đang tìm loại kính nào?</h2>
+        </div>
+
+        <div class="category-quick-grid" id="category-quick-grid">
+            <!-- Danh sách danh mục từ GET /api/categories sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+<div class="lens-divider" aria-hidden="true">
+    <span class="lens-divider-mark"></span>
+</div>
+
+<section class="section best-seller-section">
+    <div class="container">
+        <div class="section-heading flex-between">
+            <div>
+                <p class="eyebrow">Được yêu thích nhất</p>
+                <h2>Sản phẩm bán chạy</h2>
+            </div>
+            <a href="{{ url_for('product.list_products') }}?sort_by=view_count&amp;sort_direction=desc" class="btn btn-outline btn-sm">Xem tất cả</a>
+        </div>
+
+        <div class="product-grid" id="best-seller-grid">
+            <!-- Sản phẩm bán chạy từ GET /api/products/best-sellers sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+<section class="section new-arrival-section">
+    <div class="container">
+        <div class="section-heading flex-between">
+            <div>
+                <p class="eyebrow">Vừa cập bến</p>
+                <h2>Sản phẩm mới nhất</h2>
+            </div>
+            <a href="{{ url_for('product.list_products') }}?sort_by=created_at&amp;sort_direction=desc" class="btn btn-outline btn-sm">Xem tất cả</a>
+        </div>
+
+        <div class="product-grid" id="new-arrival-grid">
+            <!-- Sản phẩm mới từ GET /api/products?sort_by=created_at sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+<section class="section home-middle-banner-section" aria-label="Banner khuyến mãi giữa trang">
+    <div class="container" id="home-middle-banner-container">
+        <!-- Banner từ GET /api/banners?position=home_middle sẽ được JavaScript nạp động vào đây -->
+    </div>
+</section>
+
+<section class="section brand-strip-section">
+    <div class="container">
+        <div class="section-heading text-center">
+            <p class="eyebrow">Thương hiệu chính hãng</p>
+            <h2>Đối tác của chúng tôi</h2>
+        </div>
+
+        <div class="brand-strip" id="brand-strip">
+            <!-- Danh sách thương hiệu từ GET /api/brands sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+<section class="section trust-section">
+    <div class="container">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"></path><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path></svg>
+                <h4>Cam kết chính hãng</h4>
+                <p>100% sản phẩm có nguồn gốc rõ ràng, tem chống giả từ nhà phân phối.</p>
+            </div>
+
+            <div class="trust-item">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                <h4>Giao hàng toàn quốc</h4>
+                <p>Miễn phí vận chuyển cho đơn hàng từ 2.000.000₫.</p>
+            </div>
+
+            <div class="trust-item">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                <h4>Đổi trả trong 7 ngày</h4>
+                <p>Hoàn tiền hoặc đổi sản phẩm nếu không hài lòng.</p>
+            </div>
+
+            <div class="trust-item">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <h4>Tư vấn tận tâm</h4>
+                <p>Đội ngũ hỗ trợ sẵn sàng giải đáp mọi thắc mắc về sản phẩm.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section news-preview-section">
+    <div class="container">
+        <div class="section-heading flex-between">
+            <div>
+                <p class="eyebrow">Kiến thức kính mắt</p>
+                <h2>Bài viết mới nhất</h2>
+            </div>
+            <a href="{{ url_for('news.list_news') }}" class="btn btn-outline btn-sm">Xem tất cả</a>
+        </div>
+
+        <div class="news-preview-grid" id="news-preview-grid">
+            <!-- Bài viết từ GET /api/news/recent sẽ được JavaScript nạp động vào đây -->
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}" type="module"></script>
+{% endblock %}
