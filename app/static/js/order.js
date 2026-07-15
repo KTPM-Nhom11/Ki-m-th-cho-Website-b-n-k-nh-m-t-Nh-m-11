@@ -241,9 +241,9 @@ function buildOrderDetailProductElement(item) {
     node.querySelector('.order-detail-product-unit-price').textContent = formatCurrency(item.unit_price);
     node.querySelector('.order-detail-product-line-total').textContent = formatCurrency(item.line_total);
 
-    if (!item.is_reviewed) {
+    if (!item.is_reviewed && item.product_slug) {
         const reviewBtn = node.querySelector('.order-detail-product-review-btn');
-        reviewBtn.href = `/products/${item.product_id}#review-form-block`;
+        reviewBtn.href = `/products/${item.product_slug}#review-form-block`;
         reviewBtn.classList.remove('hidden');
     }
 

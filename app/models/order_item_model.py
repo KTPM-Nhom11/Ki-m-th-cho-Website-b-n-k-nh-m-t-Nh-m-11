@@ -230,6 +230,7 @@ class OrderItem(db.Model):
             'id': self.id,
             'order_id': self.order_id,
             'product_id': self.product_id,
+            'product_slug': self.product.slug if self.product else None,
             'product_name_snapshot': self.product_name_snapshot,
             'unit_price': float(self.unit_price),
             'quantity': self.quantity,
